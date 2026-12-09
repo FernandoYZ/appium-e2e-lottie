@@ -42,6 +42,7 @@ pnpm report         # abre el reporte de Allure
 | `pnpm apk [tag]` | Descarga `lottie.apk` a `local/` (por defecto la release fijada en el script, o `LOTTIE_RELEASE`) |
 | `pnpm test` | Toda la suite |
 | `pnpm test:smoke` | Solo los casos `@smoke` |
+| `pnpm test:perf` | Mide la fluidez de los flujos principales en un teléfono real ([docs/fluidez.md](docs/fluidez.md)) |
 | `pnpm report` | Genera y abre el reporte de Allure de la última ejecución |
 | `pnpm typecheck` | Verificación de tipos |
 | `pnpm doctor` | Diagnóstico del driver UiAutomator2 |
