@@ -10,9 +10,14 @@ export class CalendarScreen extends BaseScreen {
     return this.byTag("calendar_edit_done");
   }
 
-  /** A day by ISO date ("2026-12-05"). */
+  /** "Deshacer" on the snackbar that follows a change to a menstruation. */
+  get undoButton() {
+    return this.byTag("undo_button");
+  }
+
+  /** A day by ISO date ("2026-12-05"), scrolled into view: earlier months sit above. */
   day(isoDate: string) {
-    return this.byTag(`day_${isoDate}`);
+    return this.scrollTo(`day_${isoDate}`);
   }
 
   async waitForOpen() {
@@ -24,11 +29,16 @@ export class CalendarScreen extends BaseScreen {
    * "…, menstruación registrada" or "…, con registro diario".
    */
   async dayDescription(isoDate: string): Promise<string> {
-    return (await this.day(isoDate).getAttribute("content-desc")) ?? "";
+    return (await (await this.day(isoDate)).getAttribute("content-desc")) ?? "";
   }
 
   /** Outside editing, tapping a day opens its detail sheet. */
   async openDay(isoDate: string) {
-    await this.day(isoDate).click();
+    await (await this.day(isoDate)).click();
+  }
+
+  async undo() {
+    await this.undoButton.waitForDisplayed();
+    await this.undoButton.click();
   }
 }

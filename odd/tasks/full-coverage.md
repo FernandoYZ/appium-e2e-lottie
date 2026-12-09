@@ -1,0 +1,28 @@
+# Full coverage of the Lottie test catalog
+
+Objective: automate every case in `docs/casos-de-prueba.md` and record any Lottie bug found as 🐞.
+Branch: `test/full-coverage` · Delivery: ask-on-risk · Runner: `pnpm test` on the S25 (wipes Lottie data, test data only) + CI emulator 320x640 dp.
+
+## Specs
+
+- S1: "Lo que quiero es que se tenga todo el automatizado" — every ⏳ case in `docs/casos-de-prueba.md` becomes an automated test whose title starts with its ID, written with numbered `step()`s like the existing specs.
+- S2: "y ver si hay errores en la app" — when a case shows Lottie misbehaving, the test asserts the expected behavior, the case is marked 🐞 in the catalog with a short description of the bug, and the bug is reported to the user. Reporting it upstream (issue in `lottie-app`) only on the user's request.
+- S3: The catalog's coverage table and the per-case status stay accurate after each task.
+- S4: The suite passes on the S25 and on the CI emulator (small screen), except cases marked 🐞.
+
+## Tasks
+
+| ID | Specs | Cases | Route | Status | Evidence |
+|----|-------|-------|-------|--------|----------|
+| T1 | S1, S3, S4 | CAL-MES-005, CAL-MES-006 | inline | done | S25: calendar spec 5/5 |
+| T2 | S1, S3, S4 | CAL-MES-004, ONB-CFG-005 | inline | pending | |
+| T3 | S1, S3, S4 | REG-DIA-004, REG-DIA-005, REG-DIA-006 | inline | pending | |
+| T4 | S1, S3, S4 | INI-INI-001, INI-INI-002, INI-INI-003 | inline | pending | |
+| T5 | S2, S4 | Bug report + CI green on the branch | inline | pending | |
+
+## Log
+
+- L1 (2026-12-09, user): "Lo que quiero es que se tenga todo el automatizado y ver si hay errores en la app"
+- L2: App behavior is read from `lottie-app` v0.2.1 sources; a read-only explorer maps the remaining cases (mapping trigger: >5 lookups across modules). Route: inline writes, no writer reason.
+- L3: T1 design — CAL-MES-005 needs a day strictly inside a menstruation (an open record ends at max(start, today)), so onboarding starts two days ago; `completeOnboarding` now goes to the previous month when needed. Calendar days are scrolled into view.
+- L4: T1 done — calendar spec 5/5 on the S25; CI runs on the branch push (T5).

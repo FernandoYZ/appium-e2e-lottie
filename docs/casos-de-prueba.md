@@ -6,15 +6,15 @@ Plan de pruebas de **Lottie**, organizado por **módulo › pantalla**. Cada cas
 pnpm test --mochaOpts.grep "REG-DIA-002"
 ```
 
-**Cobertura:** 10 de 20 casos automatizados (50 %).
+**Cobertura:** 12 de 20 casos automatizados (60 %).
 
 | Módulo | Casos | ✅ | 🐞 | ⏳ | 📝 |
 |--------|------:|---:|---:|---:|---:|
 | ONB | 5 | 4 | 0 | 1 | 0 |
 | REG | 6 | 3 | 0 | 3 | 0 |
-| CAL | 6 | 3 | 0 | 3 | 0 |
+| CAL | 6 | 5 | 0 | 1 | 0 |
 | INI | 3 | 0 | 0 | 3 | 0 |
-| **Total** | **20** | **10** | **0** | **10** | **0** |
+| **Total** | **20** | **12** | **0** | **8** | **0** |
 
 **Estado:** ✅ automatizado · ⏳ pendiente · 🐞 bug conocido · 📝 comportamiento por definir.
 **Tipo:** *happy* (el camino esperado) · *unhappy* (entradas inválidas o acciones no permitidas).
@@ -57,8 +57,8 @@ pnpm test --mochaOpts.grep "REG-DIA-002"
 | CAL-MES-002 | Un día con registro diario lo indica en el calendario | happy | P2 | ✅ |
 | CAL-MES-003 | «Registrar este día» de la ficha abre el registro de ese día | happy | P3 | ✅ |
 | CAL-MES-004 | En modo edición, tocar un día pasado marca una menstruación nueva | happy | P1 | ⏳ |
-| CAL-MES-005 | «Terminó aquí» acorta la menstruación y «Deshacer» la devuelve | happy | P1 | ⏳ |
-| CAL-MES-006 | «Borrar menstruación» la quita del calendario | happy | P1 | ⏳ |
+| CAL-MES-005 | «Terminó aquí» acorta la menstruación y «Deshacer» la devuelve | happy | P1 | ✅ |
+| CAL-MES-006 | «Borrar menstruación» la quita del calendario | happy | P1 | ✅ |
 
 ## Inicio
 
