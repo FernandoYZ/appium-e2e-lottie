@@ -1,0 +1,11 @@
+node_modules/
+# APK descargado de la release de Lottie
+/local/
+# Credenciales y dispositivo por máquina
+.env
+# Resultados de WebdriverIO y Allure
+/allure-results/
+/allure-report/
+/logs/
+# Índice local de skills del agente (rutas de la máquina)
+/.atl/

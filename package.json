@@ -1,0 +1,36 @@
+{
+  "name": "appium-e2e-lottie",
+  "version": "0.1.0",
+  "private": true,
+  "description": "End-to-end tests with Appium and WebdriverIO for the Lottie Android app",
+  "type": "module",
+  "packageManager": "pnpm@12.15.0",
+  "engines": {
+    "node": ">=26.12.1"
+  },
+  "scripts": {
+    "apk": "node scripts/download-apk.mjs",
+    "test": "wdio run wdio.conf.ts",
+    "test:smoke": "wdio run wdio.conf.ts --mochaOpts.grep @smoke",
+    "report": "allure generate allure-results --clean --open",
+    "typecheck": "tsc --noEmit",
+    "doctor": "appium driver doctor uiautomator2"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^26",
+    "@wdio/allure-reporter": "^10.2.0",
+    "@wdio/appium-service": "^10.2.0",
+    "@wdio/cli": "^10.2.0",
+    "@wdio/globals": "^10.2.0",
+    "@wdio/local-runner": "^10.2.0",
+    "@wdio/mocha-framework": "^10.2.0",
+    "@wdio/spec-reporter": "^10.2.0",
+    "allure": "^3.33.0",
+    "allure-js-commons": "^3.10.0",
+    "appium": "^3.9.1",
+    "appium-uiautomator2-driver": "^8.7.3",
+    "typescript": "^7.0.2",
+    "webdriverio": "^10.2.0"
+  }
+}

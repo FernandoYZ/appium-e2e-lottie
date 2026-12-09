@@ -1,0 +1,9 @@
+allowBuilds:
+  appium: true
+  edgedriver: false
+  esbuild: true
+  geckodriver: false
+
+# Keeps paths under Windows MAX_PATH (260): adb cannot install the
+# UiAutomator2 server APK from a longer path.
+virtualStoreDirMaxLength: 30

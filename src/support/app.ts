@@ -1,0 +1,25 @@
+import { driver } from "@wdio/globals";
+import { LOTTIE_PACKAGE } from "../data/lottie";
+
+/**
+ * Clears Lottie's data and opens it again, so every test starts at the welcome screen
+ * and never depends on what an earlier test saved.
+ */
+export async function resetApp(): Promise<void> {
+  await driver.terminateApp(LOTTIE_PACKAGE);
+  await driver.execute("mobile: clearApp", { appId: LOTTIE_PACKAGE });
+  await driver.activateApp(LOTTIE_PACKAGE);
+}
+
+/** The device's date as "YYYY-MM-DD": Lottie's "today" is the phone's, not the computer's. */
+export async function deviceToday(): Promise<string> {
+  const date = await driver.execute("mobile: getDeviceTime", { format: "YYYY-MM-DD" });
+  return String(date).trim();
+}
+
+/** Adds days to an ISO date ("2026-12-05", -4 → "2026-12-01"). */
+export function plusDays(isoDate: string, days: number): string {
+  const date = new Date(`${isoDate}T12:00:00Z`);
+  date.setUTCDate(date.getUTCDate() + days);
+  return date.toISOString().slice(0, 10);
+}
