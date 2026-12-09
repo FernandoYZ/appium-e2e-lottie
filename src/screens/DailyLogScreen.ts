@@ -56,9 +56,8 @@ export class DailyLogScreen extends BaseScreen {
    */
   async showCategory(name: string) {
     await (await this.scrollToText("Modificar categorías")).click();
-    const add = $(`~Agregar ${name} al registro`);
-    await add.waitForDisplayed();
-    await add.click();
+    await $('android=new UiSelector().text("Ocultas")').waitForDisplayed();
+    await (await this.scrollToDescription(`Agregar ${name} al registro`)).click();
     await $('android=new UiSelector().text("Listo")').click();
   }
 

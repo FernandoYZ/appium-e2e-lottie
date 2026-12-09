@@ -21,20 +21,20 @@ describe("Inicio › Inicio", () => {
       await completeOnboarding(plusDays(today, -20));
     });
     await step("2. Verificar: «Menstruación» ofrece «Empezó hoy»", async () => {
-      await expect(home.menstruationAction("Empezó hoy")).toBeDisplayed();
+      await expect(await home.menstruationAction("Empezó hoy")).toBeDisplayed();
     });
     await step("3. Tocar «Menstruación»", async () => {
-      await home.menstruationButton.click();
+      await home.tapMenstruation();
     });
     await step("4. Verificar: hoy queda como inicio y el botón pasa a «Terminó hoy»", async () => {
-      await expect(home.menstruationAction("Terminó hoy")).toBeDisplayed();
+      await expect(await home.menstruationAction("Terminó hoy")).toBeDisplayed();
     });
     await step("5. Tocar «Deshacer»", async () => {
       await home.undoButton.waitForDisplayed();
       await home.undoButton.click();
     });
     await step("6. Verificar: el botón vuelve a ofrecer «Empezó hoy»", async () => {
-      await expect(home.menstruationAction("Empezó hoy")).toBeDisplayed();
+      await expect(await home.menstruationAction("Empezó hoy")).toBeDisplayed();
     });
   });
 
@@ -80,7 +80,7 @@ describe("Inicio › Inicio", () => {
       await completeOnboarding(today);
     });
     await step("2. Tocar «Sexo» y marcar «No he practicado sexo»", async () => {
-      await home.quickLogButton.click();
+      await home.openQuickLog();
       await home.toggleQuickOption("No he practicado sexo");
     });
     await step("3. Marcar «Sexo con protección»", async () => {

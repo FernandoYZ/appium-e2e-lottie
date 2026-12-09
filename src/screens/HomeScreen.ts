@@ -29,7 +29,12 @@ export class HomeScreen extends BaseScreen {
    * such as "Empezó hoy", "Terminó hoy" or "Editar".
    */
   menstruationAction(label: string) {
-    return $(`android=new UiSelector().text("${label}")`);
+    return this.scrollToText(label);
+  }
+
+  /** «Menstruación»: starts, ends or edits a menstruation on the selected day. */
+  async tapMenstruation() {
+    await (await this.scrollTo("home_menstruation_button")).click();
   }
 
   /** A day of the week strip (Monday to Sunday of this week); a tap selects it. */
@@ -40,6 +45,10 @@ export class HomeScreen extends BaseScreen {
   /** The third day button: «Sexo» by default (or «Síntomas» when sexual content is hidden). */
   get quickLogButton() {
     return this.byTag("home_quick_button");
+  }
+
+  async openQuickLog() {
+    await (await this.scrollTo("home_quick_button")).click();
   }
 
   /**
@@ -66,6 +75,6 @@ export class HomeScreen extends BaseScreen {
 
   /** "Registrar día" opens the daily log of the day selected in the week strip (today by default). */
   async openDailyLog() {
-    await this.logDayButton.click();
+    await (await this.scrollTo("home_log_day_button")).click();
   }
 }
