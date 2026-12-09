@@ -5,7 +5,6 @@ import { HomeScreen } from "../../src/screens/HomeScreen";
 import { NavigationBar } from "../../src/screens/NavigationBar";
 import { SettingsScreen } from "../../src/screens/SettingsScreen";
 import { deviceToday, isMonday, longDate, plusDays, resetApp } from "../../src/support/app";
-import { knownBug } from "../../src/support/known-bug";
 import { step } from "../../src/support/step";
 
 describe("Inicio › Inicio", () => {
@@ -78,8 +77,7 @@ describe("Inicio › Inicio", () => {
     });
   });
 
-  // 🐞 Home's quick log toggles options one by one (HistoryViewModel.onSexToggled), unlike the daily log.
-  knownBug("[INI-INI-004] @bug en «Sexo» de Inicio, «No he practicado sexo» se desmarca al elegir otra opción", async () => {
+  it("[INI-INI-004] en «Sexo» de Inicio, «No he practicado sexo» se desmarca al elegir otra opción", async () => {
     await step("1. Completar la configuración inicial con una menstruación que empieza hoy", async () => {
       await completeOnboarding(today);
     });
@@ -96,8 +94,7 @@ describe("Inicio › Inicio", () => {
     });
   });
 
-  // 🐞 Same cause as INI-INI-004: HistoryViewModel.onSymptomToggled is a plain toggle.
-  knownBug("[INI-INI-005] @bug en «Síntomas» de Inicio, «Todo va bien» se desmarca al elegir un síntoma", async () => {
+  it("[INI-INI-005] en «Síntomas» de Inicio, «Todo va bien» se desmarca al elegir un síntoma", async () => {
     await step("1. Completar la configuración inicial y activar «Ocultar contenido sexual» en Ajustes", async () => {
       await completeOnboarding(today);
       await navigation.goTo("settings");

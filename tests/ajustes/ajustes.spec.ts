@@ -6,7 +6,6 @@ import { NavigationBar } from "../../src/screens/NavigationBar";
 import { SettingsScreen } from "../../src/screens/SettingsScreen";
 import { WelcomeScreen } from "../../src/screens/WelcomeScreen";
 import { deviceToday, resetApp } from "../../src/support/app";
-import { knownBug } from "../../src/support/known-bug";
 import { step } from "../../src/support/step";
 
 describe("Ajustes › Ajustes", () => {
@@ -25,9 +24,7 @@ describe("Ajustes › Ajustes", () => {
     await settings.waitForOpen();
   });
 
-  // 🐞 Right after the first setup, in the same session, the data is erased but Lottie stays on
-  // Ajustes (empty, without setup); the welcome screen only comes back after restarting the app.
-  knownBug("[AJU-AJU-001] @bug «Borrar todos los datos» vuelve a la bienvenida", async () => {
+  it("[AJU-AJU-001] «Borrar todos los datos» vuelve a la bienvenida", async () => {
     await step("1. Tocar «Borrar todos los datos»", async () => {
       await settings.askToEraseAllData();
     });

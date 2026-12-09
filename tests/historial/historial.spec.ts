@@ -3,7 +3,6 @@ import { completeOnboarding } from "../../src/flows/onboarding";
 import { HistoryScreen } from "../../src/screens/HistoryScreen";
 import { NavigationBar } from "../../src/screens/NavigationBar";
 import { deviceToday, plusDays, resetApp } from "../../src/support/app";
-import { knownBug } from "../../src/support/known-bug";
 import { step } from "../../src/support/step";
 
 describe("Historial › Historial", () => {
@@ -46,16 +45,15 @@ describe("Historial › Historial", () => {
     });
   });
 
-  // 🐞 allCyclesExcluded is "no average and 2+ records" (HistoryViewModel), so gaps over 90 days read as excluded.
-  knownBug("[HIS-HIS-003] @bug con dos menstruaciones a más de 90 días, el ciclo medio no dice que todos están excluidos", async () => {
+  it("[HIS-HIS-003] con dos menstruaciones a más de 90 días, el ciclo medio explica que los ciclos de más de 90 días no cuentan", async () => {
     await step("1. Marcar en la configuración inicial menstruaciones de hace 100 y de hace 2 días", async () => {
       await completeOnboarding(plusDays(today, -100), plusDays(today, -2));
     });
     await step("2. Abrir Historial y tocar la ⓘ de «Ciclo medio»", async () => {
       await openHistory();
     });
-    await step("3. Verificar: no dice «todos los ciclos están excluidos» (no se excluyó ninguno)", async () => {
-      expect(await history.openCycleInfo()).not.toContain("todos los ciclos están excluidos");
+    await step("3. Verificar: dice que los ciclos de más de 90 días no cuentan (no se excluyó ninguno)", async () => {
+      expect(await history.openCycleInfo()).toBe("Duración media del ciclo: los ciclos de más de 90 días no cuentan");
     });
   });
 
