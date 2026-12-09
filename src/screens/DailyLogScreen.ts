@@ -30,7 +30,7 @@ export class DailyLogScreen extends BaseScreen {
 
   /** Taps an option chip, such as "symptom_cramps" (Cólicos); a second tap clears it. */
   async toggleOption(resource: string) {
-    await this.scrollTo(`log_option_${resource}`).click();
+    await (await this.scrollTo(`log_option_${resource}`)).click();
   }
 
   async isOptionSelected(resource: string): Promise<boolean> {
@@ -40,7 +40,7 @@ export class DailyLogScreen extends BaseScreen {
 
   /** Chooses a level from 1 to 5 on the mood or energy scale. */
   async chooseLevel(scale: LevelScale, level: number) {
-    await this.scrollTo(levelTag(scale, level)).click();
+    await (await this.scrollTo(levelTag(scale, level))).click();
   }
 
   async isLevelSelected(scale: LevelScale, level: number): Promise<boolean> {

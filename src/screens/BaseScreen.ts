@@ -1,5 +1,11 @@
-import { $ } from "@wdio/globals";
+import { $, driver } from "@wdio/globals";
 import { byTag } from "../support/selectors";
+
+const MAX_SWIPES_TO_TOP = 10;
+
+function scrollIntoView(tag: string): string {
+  return `android=new UiScrollable(new UiSelector().scrollable(true)).scrollIntoView(new UiSelector().resourceId("${tag}"))`;
+}
 
 /** What every screen shares: finding elements by their Lottie test tag. */
 export abstract class BaseScreen {
@@ -7,11 +13,31 @@ export abstract class BaseScreen {
     return $(byTag(tag));
   }
 
-  /** Scrolls the screen's list until the tagged element is on screen, then returns it. */
-  protected scrollTo(tag: string) {
-    return $(
-      `android=new UiScrollable(new UiSelector().scrollable(true)).scrollIntoView(new UiSelector().resourceId("${tag}"))`,
-    );
+  /**
+   * Scrolls the screen's list until the tagged element is on screen, then returns it.
+   * UiScrollable does not find an element that sits above the viewport (on small screens a
+   * previous scroll can leave it there), so when the first search fails the list is scrolled
+   * back to the top and searched again.
+   */
+  protected async scrollTo(tag: string) {
+    const target = $(scrollIntoView(tag));
+    if (await target.isExisting()) return target;
+    await this.scrollListToTop();
+    return $(scrollIntoView(tag));
+  }
+
+  private async scrollListToTop() {
+    const list = $("android=new UiSelector().scrollable(true)");
+    if (!(await list.isExisting())) return;
+    const elementId = await list.elementId;
+    for (let swipe = 0; swipe < MAX_SWIPES_TO_TOP; swipe++) {
+      const canScrollMore = await driver.execute("mobile: scrollGesture", {
+        elementId,
+        direction: "up",
+        percent: 1.0,
+      });
+      if (!canScrollMore) return;
+    }
   }
 
   /**
