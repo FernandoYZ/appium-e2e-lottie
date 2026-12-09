@@ -1,5 +1,11 @@
 import { BaseScreen } from "./BaseScreen";
 
+/** Months since year 0 of an ISO date or "YYYY-MM", to count the months between two dates. */
+function monthIndex(isoDate: string): number {
+  const [year, month] = isoDate.split("-").map(Number);
+  return year * 12 + month;
+}
+
 /** "Configuración inicial": the user marks the first day of a past menstruation and saves. */
 export class SetupScreen extends BaseScreen {
   get saveButton() {
@@ -8,6 +14,10 @@ export class SetupScreen extends BaseScreen {
 
   get previousMonthButton() {
     return this.byTag("calendar_previous_month");
+  }
+
+  get nextMonthButton() {
+    return this.byTag("calendar_next_month");
   }
 
   /** A day of the month calendar, by ISO date ("2026-12-01"). */
@@ -23,6 +33,17 @@ export class SetupScreen extends BaseScreen {
   async markDay(isoDate: string) {
     await this.waitUntilStill(this.day(isoDate));
     await this.day(isoDate).click();
+  }
+
+  /**
+   * Moves with «Mes anterior» / «Mes siguiente» from the month on screen (`shownMonth`, "YYYY-MM")
+   * to the month of `isoDate`. Returns the month now on screen.
+   */
+  async showMonthOf(isoDate: string, shownMonth: string): Promise<string> {
+    let months = monthIndex(isoDate) - monthIndex(shownMonth);
+    for (; months < 0; months++) await this.previousMonthButton.click();
+    for (; months > 0; months--) await this.nextMonthButton.click();
+    return isoDate.slice(0, 7);
   }
 
   async save() {

@@ -25,10 +25,10 @@ export class HomeScreen extends BaseScreen {
   }
 
   /**
-   * The line under «Menstruación» that says what a tap will do for the selected day,
-   * such as "Empezó hoy", "Terminó hoy" or "Editar".
+   * A text of Home's day buttons, scrolled into view: a button title ("Sexo", "Síntomas") or the
+   * line under «Menstruación» that says what a tap will do ("Empezó hoy", "Terminó hoy", "Editar").
    */
-  menstruationAction(label: string) {
+  buttonText(label: string) {
     return this.scrollToText(label);
   }
 

@@ -6,15 +6,17 @@ Plan de pruebas de **Lottie**, organizado por **módulo › pantalla**. Cada cas
 pnpm test --mochaOpts.grep "REG-DIA-002"
 ```
 
-**Cobertura:** 21 de 21 casos automatizados (100 %): 20 pasan y 1 documenta un bug de Lottie.
+**Cobertura:** 31 de 31 casos automatizados (100 %): 27 pasan y 4 documentan 3 bugs de Lottie (ver [Bugs conocidos](#bugs-conocidos)). La fluidez se mide aparte: [fluidez.md](fluidez.md).
 
 | Módulo | Casos | ✅ | 🐞 | ⏳ | 📝 |
 |--------|------:|---:|---:|---:|---:|
 | ONB | 5 | 5 | 0 | 0 | 0 |
 | REG | 6 | 6 | 0 | 0 | 0 |
 | CAL | 6 | 6 | 0 | 0 | 0 |
-| INI | 4 | 3 | 1 | 0 | 0 |
-| **Total** | **21** | **20** | **1** | **0** | **0** |
+| INI | 5 | 3 | 2 | 0 | 0 |
+| HIS | 4 | 3 | 1 | 0 | 0 |
+| AJU | 5 | 4 | 1 | 0 | 0 |
+| **Total** | **31** | **27** | **4** | **0** | **0** |
 
 **Estado:** ✅ automatizado · ⏳ pendiente · 🐞 bug conocido · 📝 comportamiento por definir.
 **Tipo:** *happy* (el camino esperado) · *unhappy* (entradas inválidas o acciones no permitidas).
@@ -70,9 +72,35 @@ pnpm test --mochaOpts.grep "REG-DIA-002"
 | INI-INI-002 | Elegir otro día en la franja de la semana y registrarlo desde «Registrar día» | happy | P2 | ✅ |
 | INI-INI-003 | El ánimo marcado en Inicio aparece en el registro del día | happy | P2 | ✅ |
 | INI-INI-004 | En «Sexo» de Inicio, «No he practicado sexo» se desmarca al elegir otra opción (`@bug`) | unhappy | P2 | 🐞 |
+| INI-INI-005 | En «Síntomas» de Inicio (con «Ocultar contenido sexual»), «Todo va bien» se desmarca al elegir un síntoma (`@bug`) | unhappy | P2 | 🐞 |
+
+## Historial
+
+### Historial · `HIS-HIS`
+
+| ID | Caso | Tipo | Prioridad | Estado |
+|----|------|------|-----------|--------|
+| HIS-HIS-001 | Con una sola menstruación, «Ciclo medio» explica que hacen falta dos | unhappy | P1 | ✅ |
+| HIS-HIS-002 | Con dos menstruaciones, el ciclo medio es la distancia entre sus inicios y la menstruación media cuenta solo las terminadas | happy | P1 | ✅ |
+| HIS-HIS-003 | Con dos menstruaciones a más de 90 días, el ciclo medio no dice que todos los ciclos están excluidos (`@bug`) | unhappy | P1 | 🐞 |
+| HIS-HIS-004 | Tocar el ciclo actual abre su resumen | happy | P3 | ✅ |
+
+## Ajustes
+
+### Ajustes · `AJU-AJU`
+
+| ID | Caso | Tipo | Prioridad | Estado |
+|----|------|------|-----------|--------|
+| AJU-AJU-001 | «Borrar todos los datos» vuelve a la bienvenida (`@bug`) | happy | P1 | 🐞 |
+| AJU-AJU-002 | «Cancelar» en «Borrar todos los datos» no borra nada | unhappy | P1 | ✅ |
+| AJU-AJU-003 | «Ocultar contenido sexual» cambia «Sexo» por «Síntomas» en Inicio | happy | P2 | ✅ |
+| AJU-AJU-004 | Una duración de menstruación fuera de 1 a 12 días muestra un error y no se puede guardar | unhappy | P1 | ✅ |
+| AJU-AJU-005 | Exportar una copia con una contraseña de menos de 8 caracteres muestra un error | unhappy | P4 | ✅ |
 
 ## Bugs conocidos
 
 | Caso | Bug | Versión | Evidencia |
 |------|-----|---------|-----------|
-| INI-INI-004 | El registro rápido de Inicio («Sexo» y «Síntomas») no respeta las opciones excluyentes: «No he practicado sexo» y «Sexo con protección» quedan marcadas a la vez (verificado en el dispositivo). Según el código, «Síntomas» tiene el mismo problema con «Todo va bien». El registro diario sí las respeta. | v0.2.1 | `HistoryViewModel.onSexToggled` / `onSymptomToggled` usan un toggle simple; `DailyLogEditing.toggle` aplica la opción excluyente |
+| INI-INI-004, INI-INI-005 | El registro rápido de Inicio no respeta las opciones excluyentes: en «Sexo», «No he practicado sexo» y «Sexo con protección» quedan marcadas a la vez; en «Síntomas», «Todo va bien» y «Dolor de cabeza» también. El registro diario sí las respeta. | v0.2.1 | Verificado en el dispositivo. `HistoryViewModel.onSexToggled` / `onSymptomToggled` usan un toggle simple; `DailyLogEditing.toggle` aplica la opción excluyente |
+| HIS-HIS-003 | Con dos menstruaciones separadas por más de 90 días (y ningún ciclo excluido), la ⓘ de «Ciclo medio» dice «todos los ciclos están excluidos». | v0.2.1 | Verificado en el dispositivo. `allCyclesExcluded = averageCycleLengthDays == null && records.size >= 2` (`HistoryViewModel`), y el promedio descarta los ciclos de más de 90 días (`CycleStatistics`) |
+| AJU-AJU-001 | Si en la misma sesión se hace la configuración inicial y luego «Borrar todos los datos», los datos se borran pero Lottie se queda en Ajustes, sin datos y sin configuración inicial; la bienvenida solo vuelve al reiniciar la app. Si la app se abrió con datos ya guardados, sí vuelve a la bienvenida. | v0.2.1 | Reproducido solo con `adb`, sin Appium. Causa probable (no verificada): `StartViewModel.retry` vuelve a dar el mismo estado inicial y no se vuelve a componer el NavHost |

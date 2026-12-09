@@ -2,6 +2,8 @@ import { expect } from "@wdio/globals";
 import { completeOnboarding } from "../../src/flows/onboarding";
 import { DailyLogScreen } from "../../src/screens/DailyLogScreen";
 import { HomeScreen } from "../../src/screens/HomeScreen";
+import { NavigationBar } from "../../src/screens/NavigationBar";
+import { SettingsScreen } from "../../src/screens/SettingsScreen";
 import { deviceToday, isMonday, longDate, plusDays, resetApp } from "../../src/support/app";
 import { knownBug } from "../../src/support/known-bug";
 import { step } from "../../src/support/step";
@@ -9,6 +11,8 @@ import { step } from "../../src/support/step";
 describe("Inicio › Inicio", () => {
   const home = new HomeScreen();
   const log = new DailyLogScreen();
+  const navigation = new NavigationBar();
+  const settings = new SettingsScreen();
   let today: string;
 
   beforeEach(async () => {
@@ -21,20 +25,20 @@ describe("Inicio › Inicio", () => {
       await completeOnboarding(plusDays(today, -20));
     });
     await step("2. Verificar: «Menstruación» ofrece «Empezó hoy»", async () => {
-      await expect(await home.menstruationAction("Empezó hoy")).toBeDisplayed();
+      await expect(await home.buttonText("Empezó hoy")).toBeDisplayed();
     });
     await step("3. Tocar «Menstruación»", async () => {
       await home.tapMenstruation();
     });
     await step("4. Verificar: hoy queda como inicio y el botón pasa a «Terminó hoy»", async () => {
-      await expect(await home.menstruationAction("Terminó hoy")).toBeDisplayed();
+      await expect(await home.buttonText("Terminó hoy")).toBeDisplayed();
     });
     await step("5. Tocar «Deshacer»", async () => {
       await home.undoButton.waitForDisplayed();
       await home.undoButton.click();
     });
     await step("6. Verificar: el botón vuelve a ofrecer «Empezó hoy»", async () => {
-      await expect(await home.menstruationAction("Empezó hoy")).toBeDisplayed();
+      await expect(await home.buttonText("Empezó hoy")).toBeDisplayed();
     });
   });
 
@@ -89,6 +93,29 @@ describe("Inicio › Inicio", () => {
     await step("4. Verificar: solo queda marcada «Sexo con protección», como en el registro diario", async () => {
       expect(await home.isQuickOptionSelected("Sexo con protección")).toBe(true);
       expect(await home.isQuickOptionSelected("No he practicado sexo")).toBe(false);
+    });
+  });
+
+  // 🐞 Same cause as INI-INI-004: HistoryViewModel.onSymptomToggled is a plain toggle.
+  knownBug("[INI-INI-005] @bug en «Síntomas» de Inicio, «Todo va bien» se desmarca al elegir un síntoma", async () => {
+    await step("1. Completar la configuración inicial y activar «Ocultar contenido sexual» en Ajustes", async () => {
+      await completeOnboarding(today);
+      await navigation.goTo("settings");
+      await settings.waitForOpen();
+      await settings.toggleHideSexualContent();
+      await navigation.goTo("home");
+      await home.waitForOpen();
+    });
+    await step("2. Tocar «Síntomas» y marcar «Todo va bien»", async () => {
+      await home.openQuickLog();
+      await home.toggleQuickOption("Todo va bien");
+    });
+    await step("3. Marcar «Dolor de cabeza»", async () => {
+      await home.toggleQuickOption("Dolor de cabeza");
+    });
+    await step("4. Verificar: solo queda marcado «Dolor de cabeza», como en el registro diario", async () => {
+      expect(await home.isQuickOptionSelected("Dolor de cabeza")).toBe(true);
+      expect(await home.isQuickOptionSelected("Todo va bien")).toBe(false);
     });
   });
 });
