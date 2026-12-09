@@ -40,6 +40,7 @@ pnpm report         # abre el reporte de Allure
 | Script | Uso |
 |--------|-----|
 | `pnpm apk [tag]` | Descarga `lottie.apk` a `local/` (por defecto la release fijada en el script, o `LOTTIE_RELEASE`) |
+| `pnpm apk:local [ruta]` | Compila `lottie.apk` desde una copia local de Lottie (la ruta, o `LOTTIE_PROJECT`) y lo deja en `local/`, para probar correcciones antes de publicar una release |
 | `pnpm test` | Toda la suite |
 | `pnpm test:smoke` | Solo los casos `@smoke` |
 | `pnpm test:perf` | Mide la fluidez de los flujos principales en un teléfono real ([docs/fluidez.md](docs/fluidez.md)) |
@@ -68,11 +69,12 @@ Copia `.env.example` como `.env` si necesitas cambiar algo:
 | Variable | Qué hace |
 |----------|----------|
 | `LOTTIE_RELEASE` | Release que descarga `pnpm apk` (por ejemplo, `v0.2.1`) |
+| `LOTTIE_PROJECT` | Copia local de Lottie que compila `pnpm apk:local` |
 | `LOTTIE_APK` | APK a instalar; por defecto `local/lottie.apk` |
 | `ANDROID_UDID` | Serie del dispositivo (`adb devices`) cuando hay más de uno conectado |
 
 > [!WARNING]
-> Si el teléfono tiene Lottie instalado con otra firma (por ejemplo, un build de debug de Android Studio), desinstálalo antes: el APK de release no se puede instalar encima.
+> Si el teléfono tiene Lottie instalado con otra firma (por ejemplo, un build de debug de Android Studio), desinstálalo antes: el APK de release no se puede instalar encima. `pnpm apk:local` compila el build de release, firmado con la misma clave que las releases si la copia local la tiene configurada.
 
 ## Arquitectura
 
