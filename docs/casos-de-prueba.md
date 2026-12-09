@@ -6,15 +6,15 @@ Plan de pruebas de **Lottie**, organizado por **módulo › pantalla**. Cada cas
 pnpm test --mochaOpts.grep "REG-DIA-002"
 ```
 
-**Cobertura:** 14 de 20 casos automatizados (70 %).
+**Cobertura:** 17 de 20 casos automatizados (85 %).
 
 | Módulo | Casos | ✅ | 🐞 | ⏳ | 📝 |
 |--------|------:|---:|---:|---:|---:|
 | ONB | 5 | 5 | 0 | 0 | 0 |
-| REG | 6 | 3 | 0 | 3 | 0 |
+| REG | 6 | 6 | 0 | 0 | 0 |
 | CAL | 6 | 6 | 0 | 0 | 0 |
 | INI | 3 | 0 | 0 | 3 | 0 |
-| **Total** | **20** | **14** | **0** | **6** | **0** |
+| **Total** | **20** | **17** | **0** | **3** | **0** |
 
 **Estado:** ✅ automatizado · ⏳ pendiente · 🐞 bug conocido · 📝 comportamiento por definir.
 **Tipo:** *happy* (el camino esperado) · *unhappy* (entradas inválidas o acciones no permitidas).
@@ -43,9 +43,9 @@ pnpm test --mochaOpts.grep "REG-DIA-002"
 | REG-DIA-001 | «Registrar día» abre el registro de hoy (`@smoke`) | happy | P2 | ✅ |
 | REG-DIA-002 | Un síntoma y el ánimo se guardan sin botón de guardar | happy | P2 | ✅ |
 | REG-DIA-003 | Desde hoy no se puede avanzar a mañana, pero sí volver a ayer | unhappy | P2 | ✅ |
-| REG-DIA-004 | Un segundo toque en una opción la desmarca | happy | P2 | ⏳ |
-| REG-DIA-005 | El agua sube con «+» y baja con «−», y «−» está deshabilitado en cero | happy | P2 | ⏳ |
-| REG-DIA-006 | El diario guarda título y texto, y respeta el límite de caracteres | unhappy | P2 | ⏳ |
+| REG-DIA-004 | Un segundo toque en una opción la desmarca | happy | P2 | ✅ |
+| REG-DIA-005 | El agua sube con «+» y baja con «−», y «−» está deshabilitado en cero | happy | P2 | ✅ |
+| REG-DIA-006 | El diario guarda título y texto, y respeta el límite de caracteres | unhappy | P2 | ✅ |
 
 ## Calendario
 

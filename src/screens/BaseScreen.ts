@@ -4,8 +4,9 @@ import { byTag } from "../support/selectors";
 
 const MAX_SWIPES_TO_TOP = 10;
 
-function scrollIntoView(tag: string): string {
-  return `android=new UiScrollable(new UiSelector().scrollable(true)).scrollIntoView(new UiSelector().resourceId("${tag}"))`;
+/** `target` is a UiSelector expression, such as `new UiSelector().resourceId("day_2026-12-05")`. */
+function scrollIntoView(target: string): string {
+  return `android=new UiScrollable(new UiSelector().scrollable(true)).scrollIntoView(${target})`;
 }
 
 /** What every screen shares: finding elements by their Lottie test tag. */
@@ -20,11 +21,20 @@ export abstract class BaseScreen {
    * previous scroll can leave it there), so when the first search fails the list is scrolled
    * back to the top and searched again.
    */
-  protected async scrollTo(tag: string) {
-    const target = $(scrollIntoView(tag));
-    if (await target.isExisting()) return target;
+  protected scrollTo(tag: string) {
+    return this.scrollToMatch(`new UiSelector().resourceId("${tag}")`);
+  }
+
+  /** Like {@link scrollTo}, for elements Lottie gives no test tag: found by their exact text. */
+  protected scrollToText(text: string) {
+    return this.scrollToMatch(`new UiSelector().text("${text}")`);
+  }
+
+  private async scrollToMatch(target: string) {
+    const element = $(scrollIntoView(target));
+    if (await element.isExisting()) return element;
     await this.scrollListToTop();
-    return $(scrollIntoView(tag));
+    return $(scrollIntoView(target));
   }
 
   private async scrollListToTop() {

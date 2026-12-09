@@ -28,7 +28,8 @@ En el código no se escribe ese texto: los Page Objects usan `byTag(tag)` (`src/
 | Ficha del día | `day_detail_add` · `day_detail_change_end` · `day_detail_delete` · `day_detail_start_in_future` | «Empezó aquí» · «Terminó aquí» · «Borrar menstruación» · inicio en el futuro |
 | Registro diario | `daily_log_back` · `daily_log_date` | «Volver» · título del día («Hoy» o la fecha) |
 | Registro diario | `daily_log_previous_day` · `daily_log_next_day` | «Día anterior» · «Día siguiente» |
-| Registro diario | `daily_log_water_add` · `daily_log_water_remove` | Agua + · agua − |
+| Registro diario | `daily_log_water_add` · `daily_log_water_remove` | Agua + · agua − (la tarjeta «Agua» está oculta por defecto: se agrega desde «Modificar categorías»). La cantidad («0 L», «0,25 L») es un texto sin tag |
+| Modificar categorías | *(sin tags)* | Se abre con el texto «Modificar categorías» al final del registro. Botones por accesibilidad: «Agregar <categoría> al registro» · «Quitar <categoría> del registro»; se cierra con «Listo» |
 | Registro diario | `daily_log_note_title` · `daily_log_note` | Título y texto del diario |
 | Cualquier pantalla con «Deshacer» | `undo_button` | «Deshacer» |
 
