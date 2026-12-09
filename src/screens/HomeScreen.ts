@@ -37,6 +37,28 @@ export class HomeScreen extends BaseScreen {
     await this.byTag(`day_${isoDate}`).click();
   }
 
+  /** The third day button: «Sexo» by default (or «Síntomas» when sexual content is hidden). */
+  get quickLogButton() {
+    return this.byTag("home_quick_button");
+  }
+
+  /**
+   * An option chip of the quick log sheet that «Sexo» or «Síntomas» opens. Those chips have no
+   * test tag, so they are found by their label.
+   */
+  async toggleQuickOption(label: string) {
+    await this.quickOptionChip(label).click();
+  }
+
+  async isQuickOptionSelected(label: string): Promise<boolean> {
+    return (await this.quickOptionChip(label).getAttribute("checked")) === "true";
+  }
+
+  /** The chip is the parent of its label's text node. */
+  private quickOptionChip(label: string) {
+    return $(`//*[@text="${label}"]/..`);
+  }
+
   /** Chooses a level from 1 to 5 on Home's mood scale; it saves to the selected day's log. */
   async chooseMood(level: number) {
     await (await this.scrollTo(`daily_log_mood_level_${level}`)).click();

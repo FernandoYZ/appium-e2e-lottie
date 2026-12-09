@@ -6,15 +6,15 @@ Plan de pruebas de **Lottie**, organizado por **módulo › pantalla**. Cada cas
 pnpm test --mochaOpts.grep "REG-DIA-002"
 ```
 
-**Cobertura:** 20 de 20 casos automatizados (100 %).
+**Cobertura:** 21 de 21 casos automatizados (100 %): 20 pasan y 1 documenta un bug de Lottie.
 
 | Módulo | Casos | ✅ | 🐞 | ⏳ | 📝 |
 |--------|------:|---:|---:|---:|---:|
 | ONB | 5 | 5 | 0 | 0 | 0 |
 | REG | 6 | 6 | 0 | 0 | 0 |
 | CAL | 6 | 6 | 0 | 0 | 0 |
-| INI | 3 | 3 | 0 | 0 | 0 |
-| **Total** | **20** | **20** | **0** | **0** | **0** |
+| INI | 4 | 3 | 1 | 0 | 0 |
+| **Total** | **21** | **20** | **1** | **0** | **0** |
 
 **Estado:** ✅ automatizado · ⏳ pendiente · 🐞 bug conocido · 📝 comportamiento por definir.
 **Tipo:** *happy* (el camino esperado) · *unhappy* (entradas inválidas o acciones no permitidas).
@@ -69,3 +69,10 @@ pnpm test --mochaOpts.grep "REG-DIA-002"
 | INI-INI-001 | «Menstruación» marca hoy como inicio y «Deshacer» lo revierte | happy | P1 | ✅ |
 | INI-INI-002 | Elegir otro día en la franja de la semana y registrarlo desde «Registrar día» | happy | P2 | ✅ |
 | INI-INI-003 | El ánimo marcado en Inicio aparece en el registro del día | happy | P2 | ✅ |
+| INI-INI-004 | En «Sexo» de Inicio, «No he practicado sexo» se desmarca al elegir otra opción (`@bug`) | unhappy | P2 | 🐞 |
+
+## Bugs conocidos
+
+| Caso | Bug | Versión | Evidencia |
+|------|-----|---------|-----------|
+| INI-INI-004 | El registro rápido de Inicio («Sexo» y «Síntomas») no respeta las opciones excluyentes: «No he practicado sexo» y «Sexo con protección» quedan marcadas a la vez (verificado en el dispositivo). Según el código, «Síntomas» tiene el mismo problema con «Todo va bien». El registro diario sí las respeta. | v0.2.1 | `HistoryViewModel.onSexToggled` / `onSymptomToggled` usan un toggle simple; `DailyLogEditing.toggle` aplica la opción excluyente |

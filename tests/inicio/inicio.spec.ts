@@ -3,6 +3,7 @@ import { completeOnboarding } from "../../src/flows/onboarding";
 import { DailyLogScreen } from "../../src/screens/DailyLogScreen";
 import { HomeScreen } from "../../src/screens/HomeScreen";
 import { deviceToday, isMonday, longDate, plusDays, resetApp } from "../../src/support/app";
+import { knownBug } from "../../src/support/known-bug";
 import { step } from "../../src/support/step";
 
 describe("Inicio › Inicio", () => {
@@ -70,6 +71,24 @@ describe("Inicio › Inicio", () => {
     });
     await step("4. Verificar: el ánimo está en el nivel 4", async () => {
       expect(await log.isLevelSelected("mood", 4)).toBe(true);
+    });
+  });
+
+  // 🐞 Home's quick log toggles options one by one (HistoryViewModel.onSexToggled), unlike the daily log.
+  knownBug("[INI-INI-004] @bug en «Sexo» de Inicio, «No he practicado sexo» se desmarca al elegir otra opción", async () => {
+    await step("1. Completar la configuración inicial con una menstruación que empieza hoy", async () => {
+      await completeOnboarding(today);
+    });
+    await step("2. Tocar «Sexo» y marcar «No he practicado sexo»", async () => {
+      await home.quickLogButton.click();
+      await home.toggleQuickOption("No he practicado sexo");
+    });
+    await step("3. Marcar «Sexo con protección»", async () => {
+      await home.toggleQuickOption("Sexo con protección");
+    });
+    await step("4. Verificar: solo queda marcada «Sexo con protección», como en el registro diario", async () => {
+      expect(await home.isQuickOptionSelected("Sexo con protección")).toBe(true);
+      expect(await home.isQuickOptionSelected("No he practicado sexo")).toBe(false);
     });
   });
 });
