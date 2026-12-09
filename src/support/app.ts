@@ -17,6 +17,12 @@ export async function deviceToday(): Promise<string> {
   return String(date).trim();
 }
 
+/** A day of the month before an ISO date's month ("2026-12-05", 10 → "2026-11-10"). */
+export function dayOfPreviousMonth(isoDate: string, day: number): string {
+  const [year, month] = isoDate.split("-").map(Number);
+  return new Date(Date.UTC(year, month - 2, day)).toISOString().slice(0, 10);
+}
+
 /** Adds days to an ISO date ("2026-12-05", -4 → "2026-12-01"). */
 export function plusDays(isoDate: string, days: number): string {
   const date = new Date(`${isoDate}T12:00:00Z`);

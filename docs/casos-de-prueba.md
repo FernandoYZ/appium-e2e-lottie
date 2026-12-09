@@ -6,15 +6,15 @@ Plan de pruebas de **Lottie**, organizado por **módulo › pantalla**. Cada cas
 pnpm test --mochaOpts.grep "REG-DIA-002"
 ```
 
-**Cobertura:** 12 de 20 casos automatizados (60 %).
+**Cobertura:** 14 de 20 casos automatizados (70 %).
 
 | Módulo | Casos | ✅ | 🐞 | ⏳ | 📝 |
 |--------|------:|---:|---:|---:|---:|
-| ONB | 5 | 4 | 0 | 1 | 0 |
+| ONB | 5 | 5 | 0 | 0 | 0 |
 | REG | 6 | 3 | 0 | 3 | 0 |
-| CAL | 6 | 5 | 0 | 1 | 0 |
+| CAL | 6 | 6 | 0 | 0 | 0 |
 | INI | 3 | 0 | 0 | 3 | 0 |
-| **Total** | **20** | **12** | **0** | **8** | **0** |
+| **Total** | **20** | **14** | **0** | **6** | **0** |
 
 **Estado:** ✅ automatizado · ⏳ pendiente · 🐞 bug conocido · 📝 comportamiento por definir.
 **Tipo:** *happy* (el camino esperado) · *unhappy* (entradas inválidas o acciones no permitidas).
@@ -32,7 +32,7 @@ pnpm test --mochaOpts.grep "REG-DIA-002"
 | ONB-CFG-002 | Sin ningún día marcado no se puede guardar | unhappy | P1 | ✅ |
 | ONB-CFG-003 | Marcar un día pasado del mes habilita «Guardar» y el día queda marcado | happy | P1 | ✅ |
 | ONB-CFG-004 | Un día futuro no queda marcado como inicio («Guardar» sigue deshabilitado) | unhappy | P1 | ✅ |
-| ONB-CFG-005 | Marcar una menstruación en el mes anterior con «Mes anterior» | happy | P1 | ⏳ |
+| ONB-CFG-005 | Marcar una menstruación en el mes anterior con «Mes anterior» | happy | P1 | ✅ |
 
 ## Registro
 
@@ -56,7 +56,7 @@ pnpm test --mochaOpts.grep "REG-DIA-002"
 | CAL-MES-001 | La menstruación guardada en la configuración inicial aparece en el calendario | happy | P1 | ✅ |
 | CAL-MES-002 | Un día con registro diario lo indica en el calendario | happy | P2 | ✅ |
 | CAL-MES-003 | «Registrar este día» de la ficha abre el registro de ese día | happy | P3 | ✅ |
-| CAL-MES-004 | En modo edición, tocar un día pasado marca una menstruación nueva | happy | P1 | ⏳ |
+| CAL-MES-004 | En modo edición, tocar un día pasado marca una menstruación nueva | happy | P1 | ✅ |
 | CAL-MES-005 | «Terminó aquí» acorta la menstruación y «Deshacer» la devuelve | happy | P1 | ✅ |
 | CAL-MES-006 | «Borrar menstruación» la quita del calendario | happy | P1 | ✅ |
 

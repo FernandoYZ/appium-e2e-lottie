@@ -32,6 +32,16 @@ export class CalendarScreen extends BaseScreen {
     return (await (await this.day(isoDate)).getAttribute("content-desc")) ?? "";
   }
 
+  /**
+   * "Editar menstruaciones" mode: tapping an empty past day marks a menstruation from it,
+   * tapping a first day deletes it and tapping any other day of it ends it the day before.
+   */
+  async editDay(isoDate: string) {
+    await this.editButton.click();
+    await this.editDoneButton.waitForDisplayed();
+    await (await this.day(isoDate)).click();
+  }
+
   /** Outside editing, tapping a day opens its detail sheet. */
   async openDay(isoDate: string) {
     await (await this.day(isoDate)).click();

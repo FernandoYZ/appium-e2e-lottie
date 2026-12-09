@@ -98,6 +98,21 @@ describe("Calendario › Mes", () => {
       });
     });
 
+    it("[CAL-MES-004] en modo edición, tocar un día pasado marca una menstruación nueva", async () => {
+      const pastDay = plusDays(today, -12);
+      await step("1. Abrir Calendario", async () => {
+        await navigation.goTo("calendar");
+        await calendar.waitForOpen();
+      });
+      await step(`2. Tocar «Editar menstruaciones» y luego un día vacío de hace 12 días (${pastDay})`, async () => {
+        await calendar.editDay(pastDay);
+      });
+      await step("3. Verificar: aparece «Deshacer» y el día figura como menstruación registrada", async () => {
+        await calendar.undoButton.waitForDisplayed();
+        expect(await calendar.dayDescription(pastDay)).toContain("menstruación registrada");
+      });
+    });
+
     it("[CAL-MES-006] «Borrar menstruación» la quita del calendario", async () => {
       await step("1. Abrir Calendario y tocar hoy", async () => {
         await navigation.goTo("calendar");

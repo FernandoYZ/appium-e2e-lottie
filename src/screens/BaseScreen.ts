@@ -1,4 +1,5 @@
-import { $, driver } from "@wdio/globals";
+import { $, browser, driver } from "@wdio/globals";
+import type { ChainablePromiseElement } from "webdriverio";
 import { byTag } from "../support/selectors";
 
 const MAX_SWIPES_TO_TOP = 10;
@@ -38,6 +39,22 @@ export abstract class BaseScreen {
       });
       if (!canScrollMore) return;
     }
+  }
+
+  /** Waits until an element is on screen and its position holds still, i.e. no animation moves it. */
+  protected async waitUntilStill(element: ChainablePromiseElement) {
+    await element.waitForDisplayed();
+    let previous = "";
+    await browser.waitUntil(
+      async () => {
+        const { x, y } = await element.getLocation();
+        const current = `${x},${y}`;
+        const still = current === previous;
+        previous = current;
+        return still;
+      },
+      { interval: 250, timeoutMsg: "the element kept moving" },
+    );
   }
 
   /**

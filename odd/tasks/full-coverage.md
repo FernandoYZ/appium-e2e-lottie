@@ -15,7 +15,7 @@ Branch: `test/full-coverage` · Delivery: ask-on-risk · Runner: `pnpm test` on 
 | ID | Specs | Cases | Route | Status | Evidence |
 |----|-------|-------|-------|--------|----------|
 | T1 | S1, S3, S4 | CAL-MES-005, CAL-MES-006 | inline | done | S25: calendar spec 5/5 |
-| T2 | S1, S3, S4 | CAL-MES-004, ONB-CFG-005 | inline | pending | |
+| T2 | S1, S3, S4 | CAL-MES-004, ONB-CFG-005 | inline | done | S25: calendar 6/6, onboarding 5/5 |
 | T3 | S1, S3, S4 | REG-DIA-004, REG-DIA-005, REG-DIA-006 | inline | pending | |
 | T4 | S1, S3, S4 | INI-INI-001, INI-INI-002, INI-INI-003 | inline | pending | |
 | T5 | S2, S4 | Bug report + CI green on the branch | inline | pending | |
@@ -26,3 +26,5 @@ Branch: `test/full-coverage` · Delivery: ask-on-risk · Runner: `pnpm test` on 
 - L2: App behavior is read from `lottie-app` v0.2.1 sources; a read-only explorer maps the remaining cases (mapping trigger: >5 lookups across modules). Route: inline writes, no writer reason.
 - L3: T1 design — CAL-MES-005 needs a day strictly inside a menstruation (an open record ends at max(start, today)), so onboarding starts two days ago; `completeOnboarding` now goes to the previous month when needed. Calendar days are scrolled into view.
 - L4: T1 done — calendar spec 5/5 on the S25; CI runs on the branch push (T5).
+- L5: Explorer correction — onboarding saves a closed 6-day record (D..D+5), not an open one; CAL-MES-005 still valid. Explorer listed 7 suspected app bugs (to probe in T5).
+- L6: T2 done. ONB-CFG-005 first failed: the tap on a previous-month day landed during the month slide animation (manual adb repro with a wait marks Nov 10-15 fine) — test issue, not an app bug; `markDay` now waits until the day holds still.

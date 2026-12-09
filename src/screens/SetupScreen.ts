@@ -19,7 +19,9 @@ export class SetupScreen extends BaseScreen {
     await this.saveButton.waitForDisplayed();
   }
 
+  /** Waits for the month to stop sliding (after «Mes anterior») so the tap lands on the day. */
   async markDay(isoDate: string) {
+    await this.waitUntilStill(this.day(isoDate));
     await this.day(isoDate).click();
   }
 
