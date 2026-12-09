@@ -17,7 +17,7 @@ Branch: `test/full-coverage` · Delivery: ask-on-risk · Runner: `pnpm test` on 
 | T1 | S1, S3, S4 | CAL-MES-005, CAL-MES-006 | inline | done | S25: calendar spec 5/5 |
 | T2 | S1, S3, S4 | CAL-MES-004, ONB-CFG-005 | inline | done | S25: calendar 6/6, onboarding 5/5 |
 | T3 | S1, S3, S4 | REG-DIA-004, REG-DIA-005, REG-DIA-006 | inline | done | S25: daily log 6/6 |
-| T4 | S1, S3, S4 | INI-INI-001, INI-INI-002, INI-INI-003 | inline | pending | |
+| T4 | S1, S3, S4 | INI-INI-001, INI-INI-002, INI-INI-003 | inline | done | S25: home 3/3 |
 | T5 | S2, S4 | Bug report + CI green on the branch | inline | pending | |
 
 ## Log
@@ -29,3 +29,4 @@ Branch: `test/full-coverage` · Delivery: ask-on-risk · Runner: `pnpm test` on 
 - L5: Explorer correction — onboarding saves a closed 6-day record (D..D+5), not an open one; CAL-MES-005 still valid. Explorer listed 7 suspected app bugs (to probe in T5).
 - L6: T2 done. ONB-CFG-005 first failed: the tap on a previous-month day landed during the month slide animation (manual adb repro with a wait marks Nov 10-15 fine) — test issue, not an app bug; `markDay` now waits until the day holds still.
 - L7: T3 done. REG-DIA-005 first failed: the water card is hidden by default (LogLayout.DEFAULT shows levels, contraception, symptoms, mood, flow, note) — design, not a bug; the test adds it through «Modificar categorías», whose editor has no test tags (driven by accessibility labels). Diary limits 60/2000 confirmed on device.
+- L8: T4 done — new spec tests/inicio/inicio.spec.ts. INI-INI-002 is skipped (mocha skip) on Mondays: the week strip runs Monday to Sunday, so there is no past day.

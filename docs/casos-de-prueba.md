@@ -6,15 +6,15 @@ Plan de pruebas de **Lottie**, organizado por **módulo › pantalla**. Cada cas
 pnpm test --mochaOpts.grep "REG-DIA-002"
 ```
 
-**Cobertura:** 17 de 20 casos automatizados (85 %).
+**Cobertura:** 20 de 20 casos automatizados (100 %).
 
 | Módulo | Casos | ✅ | 🐞 | ⏳ | 📝 |
 |--------|------:|---:|---:|---:|---:|
 | ONB | 5 | 5 | 0 | 0 | 0 |
 | REG | 6 | 6 | 0 | 0 | 0 |
 | CAL | 6 | 6 | 0 | 0 | 0 |
-| INI | 3 | 0 | 0 | 3 | 0 |
-| **Total** | **20** | **17** | **0** | **3** | **0** |
+| INI | 3 | 3 | 0 | 0 | 0 |
+| **Total** | **20** | **20** | **0** | **0** | **0** |
 
 **Estado:** ✅ automatizado · ⏳ pendiente · 🐞 bug conocido · 📝 comportamiento por definir.
 **Tipo:** *happy* (el camino esperado) · *unhappy* (entradas inválidas o acciones no permitidas).
@@ -66,6 +66,6 @@ pnpm test --mochaOpts.grep "REG-DIA-002"
 
 | ID | Caso | Tipo | Prioridad | Estado |
 |----|------|------|-----------|--------|
-| INI-INI-001 | «Menstruación» marca hoy como inicio y «Deshacer» lo revierte | happy | P1 | ⏳ |
-| INI-INI-002 | Elegir otro día en la franja de la semana y registrarlo desde «Registrar día» | happy | P2 | ⏳ |
-| INI-INI-003 | El ánimo marcado en Inicio aparece en el registro del día | happy | P2 | ⏳ |
+| INI-INI-001 | «Menstruación» marca hoy como inicio y «Deshacer» lo revierte | happy | P1 | ✅ |
+| INI-INI-002 | Elegir otro día en la franja de la semana y registrarlo desde «Registrar día» | happy | P2 | ✅ |
+| INI-INI-003 | El ánimo marcado en Inicio aparece en el registro del día | happy | P2 | ✅ |
