@@ -63,7 +63,7 @@ describe("Historial › Historial", () => {
     });
     await step("2. Abrir Historial y tocar el ciclo actual", async () => {
       await openHistory();
-      await history.openCycle("Ciclo actual");
+      await history.openCycle(today);
     });
     await step("3. Verificar: se abre el resumen con «Registrar hoy»", async () => {
       await expect(history.summaryLogTodayButton).toBeDisplayed();

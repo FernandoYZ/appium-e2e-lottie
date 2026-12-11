@@ -29,7 +29,7 @@ describe("Ajustes › Ajustes", () => {
       await settings.askToEraseAllData();
     });
     await step("2. Confirmar con «Borrar»", async () => {
-      await settings.confirmDialog("Borrar");
+      await settings.confirmErase();
     });
     await step("3. Verificar: Lottie vuelve a la bienvenida", async () => {
       await welcome.waitForOpen();
@@ -39,7 +39,7 @@ describe("Ajustes › Ajustes", () => {
   it("[AJU-AJU-002] «Cancelar» en «Borrar todos los datos» no borra nada", async () => {
     await step("1. Tocar «Borrar todos los datos» y luego «Cancelar»", async () => {
       await settings.askToEraseAllData();
-      await settings.confirmDialog("Cancelar");
+      await settings.cancelErase();
     });
     await step("2. Abrir Calendario", async () => {
       await navigation.goTo("calendar");
@@ -65,11 +65,11 @@ describe("Ajustes › Ajustes", () => {
 
   it("[AJU-AJU-004] una duración de menstruación fuera de 1 a 12 días muestra un error y no se puede guardar", async () => {
     await step("1. Escribir 13 en «Duración de la menstruación»", async () => {
-      await (await settings.field("Duración de la menstruación")).setValue("13");
+      await (await settings.periodLengthField()).setValue("13");
     });
     await step("2. Verificar: «Debe estar entre 1 y 12 días.» y «Guardar» deshabilitado", async () => {
-      await expect(settings.message("Debe estar entre 1 y 12 días.")).toBeDisplayed();
-      await expect(await settings.button("Guardar")).toBeDisabled();
+      await expect(settings.periodLengthHelp).toHaveText(expect.stringContaining("Debe estar entre 1 y 12 días."));
+      await expect(await settings.cycleSaveButton()).toBeDisabled();
     });
   });
 
@@ -78,12 +78,12 @@ describe("Ajustes › Ajustes", () => {
       await settings.openExport();
     });
     await step("2. Escribir una contraseña de 7 caracteres dos veces y tocar «Continuar»", async () => {
-      await (await settings.field("Contraseña")).setValue("1234567");
-      await (await settings.field("Repite la contraseña")).setValue("1234567");
-      await settings.confirmDialog("Continuar");
+      await settings.exportPassword.setValue("1234567");
+      await settings.exportPasswordRepeat.setValue("1234567");
+      await settings.continueExport();
     });
     await step("3. Verificar: «La contraseña debe tener al menos 8 caracteres.»", async () => {
-      await expect(settings.message("La contraseña debe tener al menos 8 caracteres.")).toBeDisplayed();
+      await expect(settings.exportPasswordError).toHaveText("La contraseña debe tener al menos 8 caracteres.");
     });
   });
 });

@@ -9,7 +9,7 @@ $('android=new UiSelector().resourceId("welcome_start_button")')
 En el código no se escribe ese texto: los Page Objects usan `byTag(tag)` (`src/support/selectors.ts`).
 
 > [!NOTE]
-> Los tags se agregaron en Lottie en el commit `75d32b3` (*feat(e2e): expose Compose test tags as resource ids*) y salieron en la release **v0.2.1**. Si Lottie agrega o renombra un tag, actualiza esta tabla y el Page Object en el mismo cambio.
+> Los tags se agregaron en Lottie en el commit `75d32b3` (*feat(e2e): expose Compose test tags as resource ids*) y salieron en la release **v0.2.1**. Los de Ajustes, Historial y el resumen de ciclo vienen del commit `3920628` (*feat(e2e): test tags for Ajustes, Historial and the cycle summary*), todavía sin release: hasta entonces se prueban con `pnpm apk:local`. Si Lottie agrega o renombra un tag, actualiza esta tabla y el Page Object en el mismo cambio.
 
 ## Tags fijos
 
@@ -32,12 +32,28 @@ En el código no se escribe ese texto: los Page Objects usan `byTag(tag)` (`src/
 | Modificar categorías | *(sin tags)* | Se abre con el texto «Modificar categorías» al final del registro. Botones por accesibilidad: «Agregar <categoría> al registro» · «Quitar <categoría> del registro»; se cierra con «Listo» |
 | Registro diario | `daily_log_note_title` · `daily_log_note` | Título y texto del diario |
 | Cualquier pantalla con «Deshacer» | `undo_button` | «Deshacer» |
+| Ajustes | `settings_screen` | La pantalla (lista desplazable) |
+| Ajustes | `settings_period_length` · `settings_luteal_length` | Campos «Duración de la menstruación» · «Fase lútea» |
+| Ajustes | `settings_period_length_support` · `settings_luteal_length_support` | Línea bajo el campo: el error, si hay, y el valor en uso |
+| Ajustes | `settings_cycle_save` | «Guardar» de la tarjeta «Ciclo» |
+| Ajustes | `settings_hide_sexual` | Interruptor «Ocultar contenido sexual» |
+| Ajustes | `settings_export` · `settings_import` · `settings_backup_message` | «Exportar copia» · «Importar copia» · mensaje del resultado |
+| Ajustes | `settings_erase` | «Borrar todos los datos» |
+| Diálogo «Borrar todos los datos» | `erase_dialog_body` · `erase_dialog_confirm` · `erase_dialog_cancel` | Texto · «Borrar» · «Cancelar» |
+| Diálogo «Exportar copia» | `export_password` · `export_password_repeat` · `export_password_error` | Contraseña · repetición · error |
+| Diálogo «Exportar copia» | `export_dialog_continue` · `export_dialog_cancel` | «Continuar» · «Cancelar» |
+| Diálogo «Importar copia» | `import_password` · `import_wrong_password` · `import_dialog_confirm` · `import_dialog_cancel` | Contraseña · error · confirmar · «Cancelar» |
+| Historial | `history_list` · `history_empty` · `history_empty_action` | Lista con datos · texto sin datos · su botón |
+| Historial | `history_tile_cycle` · `history_tile_period` | Tarjetas «Ciclo medio» · «Menstruación media»; su `content-desc` es la frase que lee TalkBack |
+| Historial | `history_tile_cycle_info` · `history_tile_cycle_info_text` (igual con `period`) | ⓘ de la tarjeta (solo sin media) · texto del diálogo |
+| Resumen de un ciclo | `summary_log_today` | «Registrar hoy» (ciclo actual sin días registrados) |
 
 ## Tags con patrón
 
 | Patrón | Ejemplo | Dónde |
 |--------|---------|-------|
 | `day_<fecha ISO>` | `day_2026-12-05` | Cada día de la configuración inicial, la franja de Inicio y el calendario |
+| `history_cycle_<fecha ISO de inicio>` | `history_cycle_2026-12-10` | Cada fila de ciclo en Historial; abre su resumen |
 | `log_option_<recurso de string>` | `log_option_symptom_cramps` (Cólicos) | Cada opción del registro diario: flujo, coágulos, ánimo, síntomas, flujo vaginal, digestión, sexo, deseo, pruebas |
 | `<recurso del título>_<nivel>` | `daily_log_mood_level_4` | Escalas de 1 a 5: `daily_log_mood_level_N` (ánimo) y `daily_log_energy_level_N` (energía), en Inicio y en el registro diario |
 
@@ -56,7 +72,7 @@ El nombre del recurso de string se ve en `app/src/main/res/values/strings.xml` d
 
 ## Ventanas aparte
 
-La ficha del día es una hoja inferior (`ModalBottomSheet`) que Android dibuja en su propia ventana. Lottie repite `testTagsAsResourceId` dentro de la hoja para que sus tags también sean `resource-id`. Los diálogos de información (ⓘ) no tienen tags porque la suite no los usa.
+La ficha del día es una hoja inferior (`ModalBottomSheet`) que Android dibuja en su propia ventana. Lottie repite `testTagsAsResourceId` dentro de la hoja para que sus tags también sean `resource-id`. Los diálogos (`AlertDialog`) son también ventanas aparte: Lottie hace lo mismo con `Modifier.exposeTestTags()`.
 
 ## Cómo inspeccionar una pantalla
 

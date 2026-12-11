@@ -1,55 +1,75 @@
-import { $ } from "@wdio/globals";
 import { BaseScreen } from "./BaseScreen";
 
-/**
- * "Ajustes": reminders, cycle, privacy, backup and erasing the data. Lottie gives this screen no
- * test tags, so it is driven by texts and accessibility labels.
- */
+/** "Ajustes": reminders, cycle, privacy, backup and erasing the data. */
 export class SettingsScreen extends BaseScreen {
   async waitForOpen() {
-    await $('android=new UiSelector().text("Ciclo")').waitForDisplayed();
+    await this.byTag("settings_screen").waitForDisplayed();
   }
 
   /** «Borrar todos los datos» opens a confirmation dialog with «Borrar» and «Cancelar». */
   async askToEraseAllData() {
-    await (await this.scrollToText("Borrar todos los datos")).click();
-    await $('android=new UiSelector().textStartsWith("Se borrarán tus menstruaciones")').waitForDisplayed();
+    await (await this.scrollTo("settings_erase")).click();
+    await this.byTag("erase_dialog_body").waitForDisplayed();
+  }
+
+  async confirmErase() {
+    await this.tapDialogButton("erase_dialog_confirm");
+  }
+
+  async cancelErase() {
+    await this.tapDialogButton("erase_dialog_cancel");
+  }
+
+  /** «Ocultar contenido sexual»: Home's «Sexo» becomes «Síntomas» (when no contraceptive is set). */
+  async toggleHideSexualContent() {
+    await (await this.scrollTo("settings_hide_sexual")).click();
+  }
+
+  /** «Duración de la menstruación», scrolled into view. */
+  periodLengthField() {
+    return this.scrollTo("settings_period_length");
+  }
+
+  /** The line under «Duración de la menstruación»: its error, if any, then the value in use. */
+  get periodLengthHelp() {
+    return this.byTag("settings_period_length_support");
+  }
+
+  /** «Guardar» of the «Ciclo» card, scrolled into view. */
+  cycleSaveButton() {
+    return this.scrollTo("settings_cycle_save");
+  }
+
+  /** «Exportar copia» first asks for a password (at least 8 characters, typed twice). */
+  async openExport() {
+    await (await this.scrollTo("settings_export")).click();
+    await this.exportPassword.waitForDisplayed();
+  }
+
+  get exportPassword() {
+    return this.byTag("export_password");
+  }
+
+  get exportPasswordRepeat() {
+    return this.byTag("export_password_repeat");
+  }
+
+  /** The export dialog's error: too short, or the two passwords differ. */
+  get exportPasswordError() {
+    return this.byTag("export_password_error");
+  }
+
+  async continueExport() {
+    await this.tapDialogButton("export_dialog_continue");
   }
 
   /**
    * Taps a dialog button once the dialog has finished its entrance animation: a tap while it
    * still scales in can land outside it, which just closes it.
    */
-  async confirmDialog(button: "Borrar" | "Cancelar" | "Continuar") {
-    const target = $(`android=new UiSelector().text("${button}")`);
-    await this.waitUntilStill(target);
-    await target.click();
-  }
-
-  /** «Ocultar contenido sexual»: Home's «Sexo» becomes «Síntomas» (when no contraceptive is set). */
-  async toggleHideSexualContent() {
-    await (await this.scrollToText("Ocultar contenido sexual")).click();
-  }
-
-  /** The text field under a label, such as «Duración de la menstruación» or «Contraseña». */
-  async field(label: string) {
-    await this.scrollToText(label);
-    return $(`//android.widget.EditText[.//*[@text="${label}"]]`);
-  }
-
-  /** A button found by its label, scrolled into view; Compose puts the label in a child of the clickable node. */
-  async button(label: string) {
-    await this.scrollToText(label);
-    return $(`//*[@text="${label}"]/..`);
-  }
-
-  /** A message by its start: a field's error shares its text node with the field's help line. */
-  message(text: string) {
-    return $(`android=new UiSelector().textStartsWith("${text}")`);
-  }
-
-  /** «Exportar copia» first asks for a password (at least 8 characters, typed twice). */
-  async openExport() {
-    await (await this.scrollToText("Exportar copia")).click();
+  private async tapDialogButton(tag: string) {
+    const button = this.byTag(tag);
+    await this.waitUntilStill(button);
+    await button.click();
   }
 }
