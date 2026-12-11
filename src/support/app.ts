@@ -41,3 +41,20 @@ export function plusDays(isoDate: string, days: number): string {
   date.setUTCDate(date.getUTCDate() + days);
   return date.toISOString().slice(0, 10);
 }
+
+/** Android 13 (API 33) added the runtime permission for notifications. */
+const NOTIFICATION_PERMISSION_API = 33;
+
+/**
+ * Grants Lottie the notification permission. Adding a contraceptive turns its reminder on, which asks
+ * for it on Android 13+; granting it first keeps the system dialog out of the way.
+ */
+export async function grantNotifications(): Promise<void> {
+  const { apiVersion } = (await driver.execute("mobile: deviceInfo")) as { apiVersion: string };
+  if (Number(apiVersion) < NOTIFICATION_PERMISSION_API) return;
+  await driver.execute("mobile: changePermissions", {
+    permissions: "android.permission.POST_NOTIFICATIONS",
+    appPackage: LOTTIE_PACKAGE,
+    action: "grant",
+  });
+}

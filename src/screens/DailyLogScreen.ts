@@ -84,6 +84,21 @@ export class DailyLogScreen extends BaseScreen {
     return this.scrollTo("daily_log_note");
   }
 
+  /** The «Anticonceptivo» card's switch row; the card only shows once a method is saved. */
+  get contraceptionSwitch() {
+    return this.byTag("daily_log_contraception");
+  }
+
+  /** The day's question of the «Anticonceptivo» card, such as «¿Tomaste la pastilla?». */
+  async contraceptionQuestion(): Promise<string> {
+    return (await this.scrollTo("daily_log_contraception_question")).getText();
+  }
+
+  async isContraceptionDone(): Promise<boolean> {
+    await this.scrollTo("daily_log_contraception");
+    return this.isChecked("daily_log_contraception");
+  }
+
   async goBack() {
     await this.backButton.click();
   }

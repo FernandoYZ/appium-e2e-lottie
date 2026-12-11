@@ -6,7 +6,7 @@ Plan de pruebas de **Lottie**, organizado por **módulo › pantalla**. Cada cas
 pnpm test --mochaOpts.grep "REG-DIA-002"
 ```
 
-**Cobertura:** 31 de 31 casos automatizados (100 %): todos pasan con Lottie 0.2.2. La suite encontró 3 bugs en la 0.2.1, ya corregidos (ver [Bugs encontrados](#bugs-encontrados)). La fluidez se mide aparte: [fluidez.md](fluidez.md).
+**Cobertura:** 37 de 37 casos automatizados (100 %): todos pasan con Lottie 0.2.2 (los de Ajustes, Historial y anticonceptivos, con el APK local mientras no salga la release que trae sus tags). La suite encontró 3 bugs en la 0.2.1, ya corregidos (ver [Bugs encontrados](#bugs-encontrados)). La fluidez se mide aparte: [fluidez.md](fluidez.md).
 
 | Módulo | Casos | ✅ | 🐞 | ⏳ | 📝 |
 |--------|------:|---:|---:|---:|---:|
@@ -15,8 +15,8 @@ pnpm test --mochaOpts.grep "REG-DIA-002"
 | CAL | 6 | 6 | 0 | 0 | 0 |
 | INI | 5 | 5 | 0 | 0 | 0 |
 | HIS | 4 | 4 | 0 | 0 | 0 |
-| AJU | 5 | 5 | 0 | 0 | 0 |
-| **Total** | **31** | **31** | **0** | **0** | **0** |
+| AJU | 11 | 11 | 0 | 0 | 0 |
+| **Total** | **37** | **37** | **0** | **0** | **0** |
 
 **Estado:** ✅ automatizado · ⏳ pendiente · 🐞 bug conocido · 📝 comportamiento por definir.
 **Tipo:** *happy* (el camino esperado) · *unhappy* (entradas inválidas o acciones no permitidas).
@@ -96,6 +96,17 @@ pnpm test --mochaOpts.grep "REG-DIA-002"
 | AJU-AJU-003 | «Ocultar contenido sexual» cambia «Sexo» por «Síntomas» en Inicio | happy | P2 | ✅ |
 | AJU-AJU-004 | Una duración de menstruación fuera de 1 a 12 días muestra un error y no se puede guardar | unhappy | P1 | ✅ |
 | AJU-AJU-005 | Exportar una copia con una contraseña de menos de 8 caracteres muestra un error | unhappy | P4 | ✅ |
+
+### Anticonceptivo · `AJU-ANT`
+
+| ID | Caso | Tipo | Prioridad | Estado |
+|----|------|------|-----------|--------|
+| AJU-ANT-001 | «Pastilla combinada» 24+4 con recordatorio queda resumida en Ajustes («Pastilla combinada · 24+4 · 09:00») | happy | P1 | ✅ |
+| AJU-ANT-002 | «Siguiente» espera a que se elija un método y, en «Datos», una fecha | unhappy | P1 | ✅ |
+| AJU-ANT-003 | «Implante» solo acepta de 1 a 12 años de duración | unhappy | P1 | ✅ |
+| AJU-ANT-004 | «Minipíldora» no pide datos: pasa del método al recordatorio | happy | P1 | ✅ |
+| AJU-ANT-005 | «Ninguno» quita el método: Ajustes vuelve a «Añadir» y el registro no pregunta | happy | P1 | ✅ |
+| AJU-ANT-006 | Con «Ocultar contenido sexual», Inicio marca el anticonceptivo del día y el registro lo refleja | happy | P2 | ✅ |
 
 ## Bugs encontrados
 

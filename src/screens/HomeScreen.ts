@@ -47,6 +47,14 @@ export class HomeScreen extends BaseScreen {
     return this.byTag("home_quick_button");
   }
 
+  /**
+   * A line inside the third day button, such as «Anticonceptivo» or its state «Marcar» / «Hecho».
+   * The lines have no test tag of their own, so they are found by text inside the tagged button.
+   */
+  quickLogLine(text: string) {
+    return this.quickLogButton.$(`android=new UiSelector().text("${text}")`);
+  }
+
   async openQuickLog() {
     await (await this.scrollTo("home_quick_button")).click();
   }

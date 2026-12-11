@@ -25,6 +25,16 @@ export class SettingsScreen extends BaseScreen {
     await (await this.scrollTo("settings_hide_sexual")).click();
   }
 
+  /** The «Anticonceptivo» row of «Recordatorios»: opens «Método anticonceptivo». */
+  async openContraception() {
+    await (await this.scrollTo("settings_contraception")).click();
+  }
+
+  /** The row's second line: «Añadir», or the method and its data, such as «Implante · 5 años · 09:00». */
+  async contraceptionSummary(): Promise<string> {
+    return (await this.scrollTo("settings_contraception_summary")).getText();
+  }
+
   /** «Duración de la menstruación», scrolled into view. */
   periodLengthField() {
     return this.scrollTo("settings_period_length");

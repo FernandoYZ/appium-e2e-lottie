@@ -9,7 +9,7 @@ $('android=new UiSelector().resourceId("welcome_start_button")')
 En el código no se escribe ese texto: los Page Objects usan `byTag(tag)` (`src/support/selectors.ts`).
 
 > [!NOTE]
-> Los tags se agregaron en Lottie en el commit `75d32b3` (*feat(e2e): expose Compose test tags as resource ids*) y salieron en la release **v0.2.1**. Los de Ajustes, Historial y el resumen de ciclo vienen del commit `3920628` (*feat(e2e): test tags for Ajustes, Historial and the cycle summary*), todavía sin release: hasta entonces se prueban con `pnpm apk:local`. Si Lottie agrega o renombra un tag, actualiza esta tabla y el Page Object en el mismo cambio.
+> Los tags se agregaron en Lottie en el commit `75d32b3` (*feat(e2e): expose Compose test tags as resource ids*) y salieron en la release **v0.2.1**. Los de Ajustes, Historial y el resumen de ciclo vienen del commit `3920628` (*feat(e2e): test tags for Ajustes, Historial and the cycle summary*), y los del registro de anticonceptivos del commit `fdfbf17` (*feat(e2e): test tags for the contraception wizard and its daily log card*), todavía sin release: hasta entonces se prueban con `pnpm apk:local`. Si Lottie agrega o renombra un tag, actualiza esta tabla y el Page Object en el mismo cambio.
 
 ## Tags fijos
 
@@ -47,12 +47,24 @@ En el código no se escribe ese texto: los Page Objects usan `byTag(tag)` (`src/
 | Historial | `history_tile_cycle` · `history_tile_period` | Tarjetas «Ciclo medio» · «Menstruación media»; su `content-desc` es la frase que lee TalkBack |
 | Historial | `history_tile_cycle_info` · `history_tile_cycle_info_text` (igual con `period`) | ⓘ de la tarjeta (solo sin media) · texto del diálogo |
 | Resumen de un ciclo | `summary_log_today` | «Registrar hoy» (ciclo actual sin días registrados) |
+| Ajustes | `settings_contraception` · `settings_contraception_summary` | Fila «Anticonceptivo» de «Recordatorios» · su segunda línea («Añadir» o el resumen del método) |
+| Método anticonceptivo | `contraception_screen` · `contraception_back` · `contraception_step` · `contraception_step_title` | Pantalla · «Volver» · «Paso 1 de 3» · «Método» / «Datos» / «Recordatorio» |
+| Método anticonceptivo | `contraception_next` · `contraception_next_label` · `contraception_previous` | Botón «Siguiente» (en el último paso, «Guardar») · su texto · «Atrás» |
+| Método anticonceptivo, «Datos» | `contraception_date` · `contraception_date_label` · `contraception_date_value` | Fila de la fecha · qué fecha pide · «Elegir fecha» o la fecha elegida |
+| Método anticonceptivo, «Datos» | `contraception_years` · `contraception_years_error` · `contraception_interval` · `contraception_interval_error` | «Años de duración» (Implante, DIU) · su error · «Cada cuántos días» (Personalizado) · su error |
+| Diálogo de la fecha | `contraception_date_ok` · `contraception_date_cancel` | «Aceptar» · «Cancelar» |
+| Método anticonceptivo, «Recordatorio» | `contraception_reminder` · `contraception_reminder_time` · `contraception_reminder_time_value` | Fila «Activado» (estado en `checked`) · botón de la hora · la hora |
+| Método anticonceptivo, «Recordatorio» | `contraception_reminder_text` · `contraception_reminder_text_counter` · `contraception_permission_denied` | «Texto» · contador «n/100» · aviso sin permiso de notificaciones |
+| Diálogo de la hora (también en Ajustes) | `reminder_time_save` · `reminder_time_cancel` | «Guardar» · «Cancelar» |
+| Registro diario | `daily_log_contraception` · `daily_log_contraception_question` | Fila con el interruptor «Anticonceptivo» (estado en `checked`) · la pregunta del día |
 
 ## Tags con patrón
 
 | Patrón | Ejemplo | Dónde |
 |--------|---------|-------|
 | `day_<fecha ISO>` | `day_2026-12-05` | Cada día de la configuración inicial, la franja de Inicio y el calendario |
+| `contraception_method_<método>` | `contraception_method_combined_pill` | Cada método del paso «Método»: `combined_pill`, `progestin_pill`, `patch`, `ring`, `monthly_injection`, `quarterly_injection`, `implant`, `iud`, `custom`, `none` |
+| `contraception_pill_<tipo>` | `contraception_pill_24_4` | Tipo de blíster de la pastilla combinada: `21_7`, `24_4`, `28` |
 | `history_cycle_<fecha ISO de inicio>` | `history_cycle_2026-12-10` | Cada fila de ciclo en Historial; abre su resumen |
 | `log_option_<recurso de string>` | `log_option_symptom_cramps` (Cólicos) | Cada opción del registro diario: flujo, coágulos, ánimo, síntomas, flujo vaginal, digestión, sexo, deseo, pruebas |
 | `<recurso del título>_<nivel>` | `daily_log_mood_level_4` | Escalas de 1 a 5: `daily_log_mood_level_N` (ánimo) y `daily_log_energy_level_N` (energía), en Inicio y en el registro diario |
@@ -67,6 +79,7 @@ El nombre del recurso de string se ve en `app/src/main/res/values/strings.xml` d
 ## Estado y descripciones
 
 - **Seleccionado:** Compose expone los chips y los niveles como casillas o botones de opción, así que el estado está en el atributo `checked` (`"true"` / `"false"`), no en `selected`.
+- **Texto de un botón:** en un `Button` de Compose el texto está en un nodo hijo, no en el botón. Por eso hay tags como `contraception_next_label` además de `contraception_next`.
 - **Deshabilitado:** atributo `enabled` (`toBeDisabled()` / `toBeEnabled()`).
 - **Días:** el `content-desc` de un día dice su estado como lo lee TalkBack: `«<fecha>, menstruación registrada»`, `«…, con registro diario»`, `«…, ventana fértil estimada»`, y empieza con «Hoy, » cuando es hoy. Las aserciones usan `toContain` con la parte que interesa.
 
