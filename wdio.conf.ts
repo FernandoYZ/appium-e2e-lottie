@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { LOTTIE_PACKAGE } from "./src/data/lottie";
+import { attachFailureDiagnostics, startDiagnostics } from "./src/support/diagnostics";
 
 if (existsSync(".env")) process.loadEnvFile(".env");
 
@@ -46,7 +47,13 @@ export const config: WebdriverIO.Config = {
       },
     ],
   ],
+  beforeTest: async () => {
+    await startDiagnostics().catch((error) => console.warn("Could not reset the device log:", error));
+  },
   afterTest: async (_test, _context, { passed }) => {
-    if (!passed) await browser.takeScreenshot();
+    if (passed) return;
+    await browser.takeScreenshot();
+    // A diagnostics error must not hide the test's own failure.
+    await attachFailureDiagnostics().catch((error) => console.warn("Could not attach diagnostics:", error));
   },
 };

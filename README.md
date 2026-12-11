@@ -97,6 +97,7 @@ appium-e2e-lottie/
 | Fecha del dispositivo | Lottie calcula «hoy» con el reloj del teléfono, no con el del runner |
 | APK de la release con SHA-256 | Se prueba exactamente lo que se instala la gente |
 | Pasos numerados con `step()` | El reporte de Allure se lee como un caso de prueba manual |
+| Diagnóstico al fallar | Allure guarda la captura, el árbol de la pantalla (page source) y el logcat del test; el CI sube además los logs de Appium |
 | IDs `MÓDULO-PANTALLA-NNN` | Cada caso del catálogo se corre y se rastrea por su ID |
 | Emulador en CI | La suite corre en cada push sin depender de un teléfono físico |
 
