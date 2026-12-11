@@ -25,6 +25,9 @@ export const config: WebdriverIO.Config = {
       ...(process.env.ANDROID_UDID ? { "appium:udid": process.env.ANDROID_UDID } : {}),
       // The session installs the APK if needed and clears its data; resetApp() clears it again before each test.
       "appium:noReset": false,
+      // Always install the APK under test: a local build keeps the release's versionCode, and
+      // Appium would otherwise keep the copy already on the phone and test stale code.
+      "appium:enforceAppInstall": true,
       "appium:autoGrantPermissions": true,
       "appium:newCommandTimeout": 120,
     },
