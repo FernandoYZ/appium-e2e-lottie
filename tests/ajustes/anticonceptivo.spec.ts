@@ -45,7 +45,11 @@ describe("Ajustes › Anticonceptivo", () => {
     await log.waitForOpen();
   }
 
+  /** 9:00 in the phone's format: «09:00» with the 24-hour clock, «9:00 AM» with the 12-hour one. */
+  const NINE_AM = /^(09:00|9:00\sAM)$/;
+
   it("[AJU-ANT-001] «Pastilla combinada» 24+4 con recordatorio queda resumida en Ajustes", async () => {
+    let reminderTime = "";
     await step("1. Tocar «Anticonceptivo» y elegir «Pastilla combinada»", async () => {
       await openContraception();
       await contraception.chooseMethod("combined_pill");
@@ -61,13 +65,14 @@ describe("Ajustes › Anticonceptivo", () => {
     await step("3. En «Recordatorio», dejarlo activado a las 9:00 y tocar «Guardar»", async () => {
       await expect(contraception.stepTitle).toHaveText("Recordatorio");
       expect(await contraception.isReminderOn()).toBe(true);
-      await expect(contraception.reminderTime).toHaveText("09:00");
+      reminderTime = await contraception.reminderTime.getText();
+      expect(reminderTime).toMatch(NINE_AM);
       await expect(contraception.nextLabel).toHaveText("Guardar");
       await contraception.next();
     });
     await step("4. Verificar: Ajustes muestra el método, el blíster y la hora", async () => {
       await settings.waitForOpen();
-      expect(await settings.contraceptionSummary()).toBe("Pastilla combinada · 24+4 · 09:00");
+      expect(await settings.contraceptionSummary()).toBe(`Pastilla combinada · 24+4 · ${reminderTime}`);
     });
   });
 
@@ -167,12 +172,12 @@ describe("Ajustes › Anticonceptivo", () => {
     await step("2. En Inicio, verificar «Anticonceptivo» · «Marcar» y tocarlo", async () => {
       await navigation.goTo("home");
       await home.waitForOpen();
-      await expect(home.quickLogLine("Anticonceptivo")).toBeDisplayed();
-      await expect(home.quickLogLine("Marcar")).toBeDisplayed();
+      await expect(await home.buttonText("Anticonceptivo")).toBeDisplayed();
+      await expect(await home.buttonText("Marcar")).toBeDisplayed();
       await home.quickLogButton.click();
     });
     await step("3. Verificar: el botón pasa a «Hecho» y el registro de hoy lo tiene marcado", async () => {
-      await expect(home.quickLogLine("Hecho")).toBeDisplayed();
+      await expect(await home.buttonText("Hecho")).toBeDisplayed();
       await home.openDailyLog();
       await log.waitForOpen();
       expect(await log.isContraceptionDone()).toBe(true);

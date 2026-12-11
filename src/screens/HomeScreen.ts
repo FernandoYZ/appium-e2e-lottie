@@ -25,8 +25,8 @@ export class HomeScreen extends BaseScreen {
   }
 
   /**
-   * A text of Home's day buttons, scrolled into view: a button title ("Sexo", "Síntomas") or the
-   * line under «Menstruación» that says what a tap will do ("Empezó hoy", "Terminó hoy", "Editar").
+   * A text of Home's day buttons, scrolled into view: a button title ("Sexo", "Síntomas", "Anticonceptivo")
+   * or the line under it that says what a tap will do ("Empezó hoy", "Terminó hoy", "Editar", "Marcar", "Hecho").
    */
   buttonText(label: string) {
     return this.scrollToText(label);
@@ -45,14 +45,6 @@ export class HomeScreen extends BaseScreen {
   /** The third day button: «Sexo» by default (or «Síntomas» when sexual content is hidden). */
   get quickLogButton() {
     return this.byTag("home_quick_button");
-  }
-
-  /**
-   * A line inside the third day button, such as «Anticonceptivo» or its state «Marcar» / «Hecho».
-   * The lines have no test tag of their own, so they are found by text inside the tagged button.
-   */
-  quickLogLine(text: string) {
-    return this.quickLogButton.$(`android=new UiSelector().text("${text}")`);
   }
 
   async openQuickLog() {

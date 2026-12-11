@@ -101,7 +101,7 @@ pnpm test --mochaOpts.grep "REG-DIA-002"
 
 | ID | Caso | Tipo | Prioridad | Estado |
 |----|------|------|-----------|--------|
-| AJU-ANT-001 | «Pastilla combinada» 24+4 con recordatorio queda resumida en Ajustes («Pastilla combinada · 24+4 · 09:00») | happy | P1 | ✅ |
+| AJU-ANT-001 | «Pastilla combinada» 24+4 con recordatorio queda resumida en Ajustes («Pastilla combinada · 24+4 · 09:00», o «9:00 AM» con reloj de 12 horas) | happy | P1 | ✅ |
 | AJU-ANT-002 | «Siguiente» espera a que se elija un método y, en «Datos», una fecha | unhappy | P1 | ✅ |
 | AJU-ANT-003 | «Implante» solo acepta de 1 a 12 años de duración | unhappy | P1 | ✅ |
 | AJU-ANT-004 | «Minipíldora» no pide datos: pasa del método al recordatorio | happy | P1 | ✅ |
