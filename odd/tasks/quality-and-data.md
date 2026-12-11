@@ -16,9 +16,9 @@ Branch: `chore/suite-cleanup` (from `test/full-coverage`) · Delivery: ask-on-ri
 
 | ID | Specs | Route | Status | Evidence |
 |----|-------|-------|--------|----------|
-| T1 | S1, S2 | inline | in progress | |
-| T2 | S3 | inline | pending | |
-| T3 | S4 | inline | pending | |
+| T1 | S1, S2 | inline | done (device run pending) | 1d23cb3; typecheck green |
+| T2 | S3 | inline | done (device run pending) | f52e92d; typecheck green; attachments not yet seen on a real failure |
+| T3 | S4 | inline | done | d7c9544; `pnpm lint` 28 files clean; probe file → noDebugger + noDoubleEquals |
 | T4 | S5 | inline | not started (user's go) | |
 | T5 | S6 | inline | not started (user's go) | |
 
