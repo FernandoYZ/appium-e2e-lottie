@@ -1,0 +1,101 @@
+import { BaseScreen } from "./BaseScreen";
+
+/** Lottie's methods, by the part of their test tag after "contraception_method_". */
+export type ContraceptiveMethod =
+  | "combined_pill"
+  | "progestin_pill"
+  | "patch"
+  | "ring"
+  | "monthly_injection"
+  | "quarterly_injection"
+  | "implant"
+  | "iud"
+  | "custom"
+  | "none";
+
+/** Blister types of «Pastilla combinada»: «21+7», «24+4» and «28 continuas». */
+export type PillType = "21_7" | "24_4" | "28";
+
+/**
+ * «Método anticonceptivo», opened from the «Anticonceptivo» row of Ajustes: up to three steps
+ * (Método → Datos → Recordatorio). «Minipíldora» skips Datos and «Ninguno» saves on the first step.
+ */
+export class ContraceptionScreen extends BaseScreen {
+  async waitForOpen() {
+    await this.byTag("contraception_screen").waitForDisplayed();
+  }
+
+  /** «Paso 1 de 3». */
+  get stepCounter() {
+    return this.byTag("contraception_step");
+  }
+
+  /** «Método», «Datos» or «Recordatorio». */
+  get stepTitle() {
+    return this.byTag("contraception_step_title");
+  }
+
+  /** «Siguiente», which reads «Guardar» on the last step. */
+  get nextButton() {
+    return this.byTag("contraception_next");
+  }
+
+  /** The text of {@link nextButton}: «Siguiente» or «Guardar». */
+  get nextLabel() {
+    return this.byTag("contraception_next_label");
+  }
+
+  async chooseMethod(method: ContraceptiveMethod) {
+    await (await this.scrollTo(`contraception_method_${method}`)).click();
+  }
+
+  async next() {
+    await this.nextButton.click();
+  }
+
+  /** The label of the date row, which names what the date is: «Fecha de colocación», «Inicio del blíster actual»… */
+  get dateLabel() {
+    return this.byTag("contraception_date_label");
+  }
+
+  /** «Elegir fecha» until a date is chosen, then the date. */
+  get dateValue() {
+    return this.byTag("contraception_date_value");
+  }
+
+  /** Opens the date picker and accepts the day it starts on: today, when no date was chosen yet. */
+  async chooseToday() {
+    await (await this.scrollTo("contraception_date")).click();
+    const accept = this.byTag("contraception_date_ok");
+    await this.waitUntilStill(accept);
+    await accept.click();
+    await accept.waitForDisplayed({ reverse: true });
+  }
+
+  async choosePillType(type: PillType) {
+    await (await this.scrollTo(`contraception_pill_${type}`)).click();
+  }
+
+  /** «Años de duración» of «Implante» and «DIU»: from 1 to 12. */
+  get yearsField() {
+    return this.byTag("contraception_years");
+  }
+
+  get yearsError() {
+    return this.byTag("contraception_years_error");
+  }
+
+  /** The «Activado» row of the reminder step; its checked state is the switch's. */
+  get reminderSwitch() {
+    return this.byTag("contraception_reminder");
+  }
+
+  /** The reminder's time, such as «09:00»; tapping its button (`contraception_reminder_time`) opens the time picker. */
+  get reminderTime() {
+    return this.byTag("contraception_reminder_time_value");
+  }
+
+  async isReminderOn(): Promise<boolean> {
+    return this.isChecked("contraception_reminder");
+  }
+}

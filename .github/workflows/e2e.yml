@@ -35,6 +35,7 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck
+      - run: pnpm lint
       - name: Download the Lottie release
         run: pnpm apk
 
@@ -53,4 +54,12 @@ jobs:
         with:
           name: allure-results
           path: allure-results/
+          if-no-files-found: ignore
+
+      - name: Upload Appium logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: appium-logs
+          path: logs/
           if-no-files-found: ignore

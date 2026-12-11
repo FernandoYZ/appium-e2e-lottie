@@ -17,6 +17,11 @@ export class DayDetailSheet extends BaseScreen {
     return this.byTag("day_detail_change_end");
   }
 
+  /** "Borrar menstruación": only on a menstruation's first day; no confirmation, "Deshacer" brings it back. */
+  get deleteButton() {
+    return this.byTag("day_detail_delete");
+  }
+
   async waitForOpen() {
     await this.logButton.waitForDisplayed();
   }

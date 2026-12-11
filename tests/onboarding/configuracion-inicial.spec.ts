@@ -1,9 +1,10 @@
 import { expect } from "@wdio/globals";
+import { CalendarScreen } from "../../src/screens/CalendarScreen";
 import { HomeScreen } from "../../src/screens/HomeScreen";
 import { NavigationBar } from "../../src/screens/NavigationBar";
 import { SetupScreen } from "../../src/screens/SetupScreen";
 import { WelcomeScreen } from "../../src/screens/WelcomeScreen";
-import { deviceToday, plusDays, resetApp } from "../../src/support/app";
+import { dayOfPreviousMonth, deviceToday, plusDays, resetApp } from "../../src/support/app";
 import { step } from "../../src/support/step";
 
 describe("Onboarding › Configuración inicial", () => {
@@ -82,6 +83,30 @@ describe("Onboarding › Configuración inicial", () => {
     });
     await step("3. Verificar: «Guardar» sigue deshabilitado", async () => {
       await expect(setup.saveButton).toBeDisabled();
+    });
+  });
+
+  it("[ONB-CFG-005] marcar una menstruación en el mes anterior con «Mes anterior»", async () => {
+    const pastDay = dayOfPreviousMonth(await deviceToday(), 10);
+    const calendar = new CalendarScreen();
+
+    await step("1. Abrir la configuración inicial", async () => {
+      await welcome.waitForOpen();
+      await welcome.start();
+      await setup.waitForOpen();
+    });
+    await step(`2. Tocar «Mes anterior» y marcar el día 10 (${pastDay})`, async () => {
+      await setup.previousMonthButton.click();
+      await setup.markDay(pastDay);
+    });
+    await step("3. Guardar", async () => {
+      await setup.save();
+      await home.waitForOpen();
+    });
+    await step("4. Verificar: en Calendario ese día figura como menstruación registrada", async () => {
+      await navigation.goTo("calendar");
+      await calendar.waitForOpen();
+      expect(await calendar.dayDescription(pastDay)).toContain("menstruación registrada");
     });
   });
 });

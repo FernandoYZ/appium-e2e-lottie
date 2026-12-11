@@ -1,11 +1,9 @@
-import { $, driver } from "@wdio/globals";
+import { $, browser, driver } from "@wdio/globals";
+import type { ChainablePromiseElement } from "webdriverio";
 import { byTag } from "../support/selectors";
 
-const MAX_SWIPES_TO_TOP = 10;
-
-function scrollIntoView(tag: string): string {
-  return `android=new UiScrollable(new UiSelector().scrollable(true)).scrollIntoView(new UiSelector().resourceId("${tag}"))`;
-}
+/** Swipes allowed in each direction before giving up on finding an element. */
+const MAX_SWIPES = 12;
 
 /** What every screen shares: finding elements by their Lottie test tag. */
 export abstract class BaseScreen {
@@ -15,29 +13,65 @@ export abstract class BaseScreen {
 
   /**
    * Scrolls the screen's list until the tagged element is on screen, then returns it.
-   * UiScrollable does not find an element that sits above the viewport (on small screens a
-   * previous scroll can leave it there), so when the first search fails the list is scrolled
-   * back to the top and searched again.
+   * UiScrollable is not used: with Compose lazy lists it stops after the first swipe (it does
+   * not see the list move) and it never searches above the viewport. Instead the list is swiped
+   * up to its top and then down, checking for the element after every swipe.
    */
-  protected async scrollTo(tag: string) {
-    const target = $(scrollIntoView(tag));
-    if (await target.isExisting()) return target;
-    await this.scrollListToTop();
-    return $(scrollIntoView(tag));
+  protected scrollTo(tag: string) {
+    return this.scrollToMatch(`new UiSelector().resourceId("${tag}")`);
   }
 
-  private async scrollListToTop() {
-    const list = $("android=new UiSelector().scrollable(true)");
-    if (!(await list.isExisting())) return;
-    const elementId = await list.elementId;
-    for (let swipe = 0; swipe < MAX_SWIPES_TO_TOP; swipe++) {
-      const canScrollMore = await driver.execute("mobile: scrollGesture", {
-        elementId,
-        direction: "up",
-        percent: 1.0,
-      });
-      if (!canScrollMore) return;
+  /** Like {@link scrollTo}, for elements Lottie gives no test tag: found by their exact text. */
+  protected scrollToText(text: string) {
+    return this.scrollToMatch(`new UiSelector().text("${text}")`);
+  }
+
+  /** Like {@link scrollTo}, for untagged elements found by their accessibility description. */
+  protected scrollToDescription(description: string) {
+    return this.scrollToMatch(`new UiSelector().description("${description}")`);
+  }
+
+  /** `target` is a UiSelector expression, such as `new UiSelector().resourceId("day_2026-12-05")`. */
+  private async scrollToMatch(target: string) {
+    const find = () => $(`android=${target}`);
+    if (await find().isDisplayed()) return find();
+    for (const direction of ["up", "down"] as const) {
+      let previousScreen = "";
+      for (let swipe = 0; swipe < MAX_SWIPES; swipe++) {
+        if (!(await this.swipeList(direction))) break;
+        if (await find().isDisplayed()) return find();
+        // Compose does not report reliably whether a list can scroll further, so the list is
+        // considered at its end when a swipe leaves the screen unchanged.
+        const screen = await driver.getPageSource();
+        if (screen === previousScreen) break;
+        previousScreen = screen;
+      }
     }
+    return find();
+  }
+
+  /** Swipes the screen's vertical list by most of its height; false when there is no list. */
+  private async swipeList(direction: "up" | "down"): Promise<boolean> {
+    const list = $("android=new UiSelector().scrollable(true)");
+    if (!(await list.isExisting())) return false;
+    await driver.execute("mobile: scrollGesture", { elementId: await list.elementId, direction, percent: 0.6 });
+    return true;
+  }
+
+  /** Waits until an element is on screen and its position holds still, i.e. no animation moves it. */
+  protected async waitUntilStill(element: ChainablePromiseElement) {
+    await element.waitForDisplayed();
+    let previous = "";
+    await browser.waitUntil(
+      async () => {
+        const { x, y } = await element.getLocation();
+        const current = `${x},${y}`;
+        const still = current === previous;
+        previous = current;
+        return still;
+      },
+      { interval: 250, timeoutMsg: "the element kept moving" },
+    );
   }
 
   /**

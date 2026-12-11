@@ -40,10 +40,13 @@ pnpm report         # abre el reporte de Allure
 | Script | Uso |
 |--------|-----|
 | `pnpm apk [tag]` | Descarga `lottie.apk` a `local/` (por defecto la release fijada en el script, o `LOTTIE_RELEASE`) |
+| `pnpm apk:local [ruta]` | Compila `lottie.apk` desde una copia local de Lottie (la ruta, o `LOTTIE_PROJECT`) y lo deja en `local/`, para probar correcciones antes de publicar una release |
 | `pnpm test` | Toda la suite |
 | `pnpm test:smoke` | Solo los casos `@smoke` |
+| `pnpm test:perf` | Mide la fluidez de los flujos principales en un teléfono real ([docs/fluidez.md](docs/fluidez.md)) |
 | `pnpm report` | Genera y abre el reporte de Allure de la última ejecución |
 | `pnpm typecheck` | Verificación de tipos |
+| `pnpm lint` | Reglas recomendadas de [Biome](https://biomejs.dev) (solo lint, no reformatea) |
 | `pnpm doctor` | Diagnóstico del driver UiAutomator2 |
 
 Un caso o un módulo:
@@ -61,11 +64,12 @@ Copia `.env.example` como `.env` si necesitas cambiar algo:
 | Variable | Qué hace |
 |----------|----------|
 | `LOTTIE_RELEASE` | Release que descarga `pnpm apk` (por ejemplo, `v0.2.1`) |
+| `LOTTIE_PROJECT` | Copia local de Lottie que compila `pnpm apk:local` |
 | `LOTTIE_APK` | APK a instalar; por defecto `local/lottie.apk` |
 | `ANDROID_UDID` | Serie del dispositivo (`adb devices`) cuando hay más de uno conectado |
 
 > [!WARNING]
-> Si el teléfono tiene Lottie instalado con otra firma (por ejemplo, un build de debug de Android Studio), desinstálalo antes: el APK de release no se puede instalar encima.
+> Si el teléfono tiene Lottie instalado con otra firma (por ejemplo, un build de debug de Android Studio), desinstálalo antes: el APK de release no se puede instalar encima. `pnpm apk:local` compila el build de release, firmado con la misma clave que las releases si la copia local la tiene configurada.
 
 ## Arquitectura
 
@@ -94,6 +98,7 @@ appium-e2e-lottie/
 | Fecha del dispositivo | Lottie calcula «hoy» con el reloj del teléfono, no con el del runner |
 | APK de la release con SHA-256 | Se prueba exactamente lo que se instala la gente |
 | Pasos numerados con `step()` | El reporte de Allure se lee como un caso de prueba manual |
+| Diagnóstico al fallar | Allure guarda la captura, el árbol de la pantalla (page source) y el logcat del test; el CI sube además los logs de Appium |
 | IDs `MÓDULO-PANTALLA-NNN` | Cada caso del catálogo se corre y se rastrea por su ID |
 | Emulador en CI | La suite corre en cada push sin depender de un teléfono físico |
 

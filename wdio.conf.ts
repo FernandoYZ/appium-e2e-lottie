@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { LOTTIE_PACKAGE } from "./src/data/lottie";
+import { attachFailureDiagnostics, startDiagnostics } from "./src/support/diagnostics";
 
 if (existsSync(".env")) process.loadEnvFile(".env");
 
@@ -24,6 +25,9 @@ export const config: WebdriverIO.Config = {
       ...(process.env.ANDROID_UDID ? { "appium:udid": process.env.ANDROID_UDID } : {}),
       // The session installs the APK if needed and clears its data; resetApp() clears it again before each test.
       "appium:noReset": false,
+      // Always install the APK under test: a local build keeps the release's versionCode, and
+      // Appium would otherwise keep the copy already on the phone and test stale code.
+      "appium:enforceAppInstall": true,
       "appium:autoGrantPermissions": true,
       "appium:newCommandTimeout": 120,
     },
@@ -46,7 +50,13 @@ export const config: WebdriverIO.Config = {
       },
     ],
   ],
+  beforeTest: async () => {
+    await startDiagnostics().catch((error) => console.warn("Could not reset the device log:", error));
+  },
   afterTest: async (_test, _context, { passed }) => {
-    if (!passed) await browser.takeScreenshot();
+    if (passed) return;
+    await browser.takeScreenshot();
+    // A diagnostics error must not hide the test's own failure.
+    await attachFailureDiagnostics().catch((error) => console.warn("Could not attach diagnostics:", error));
   },
 };
