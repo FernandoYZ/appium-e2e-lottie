@@ -56,12 +56,6 @@ pnpm test --mochaOpts.grep "CAL-"          # todo el módulo Calendario
 pnpm test --spec tests/registro            # una carpeta
 ```
 
-Los casos que documentan un bug de Lottie (🐞, etiqueta `@bug`) quedan como pendientes en una ejecución normal, para que la suite siga en verde. Para correrlos (fallan hasta que se corrija el bug):
-
-```powershell
-$env:LOTTIE_KNOWN_BUGS=1; pnpm test --mochaOpts.grep "@bug"
-```
-
 ### Configuración
 
 Copia `.env.example` como `.env` si necesitas cambiar algo:

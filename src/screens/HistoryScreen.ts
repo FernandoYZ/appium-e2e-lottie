@@ -37,6 +37,11 @@ export class HistoryScreen extends BaseScreen {
     await $(`android=new UiSelector().descriptionStartsWith("${descriptionStart}")`).click();
   }
 
+  /** «Registrar hoy» in the summary a cycle row opens (Lottie's CycleSummaryScreen, also untagged). */
+  get summaryLogTodayButton() {
+    return $('android=new UiSelector().text("Registrar hoy")');
+  }
+
   private async tileDescription(start: string): Promise<string> {
     const tile = $(`android=new UiSelector().descriptionStartsWith("${start}")`);
     await tile.waitForDisplayed();

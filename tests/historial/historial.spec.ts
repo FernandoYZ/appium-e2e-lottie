@@ -1,4 +1,4 @@
-import { $, expect } from "@wdio/globals";
+import { expect } from "@wdio/globals";
 import { completeOnboarding } from "../../src/flows/onboarding";
 import { HistoryScreen } from "../../src/screens/HistoryScreen";
 import { NavigationBar } from "../../src/screens/NavigationBar";
@@ -66,7 +66,7 @@ describe("Historial › Historial", () => {
       await history.openCycle("Ciclo actual");
     });
     await step("3. Verificar: se abre el resumen con «Registrar hoy»", async () => {
-      await expect($('android=new UiSelector().text("Registrar hoy")')).toBeDisplayed();
+      await expect(history.summaryLogTodayButton).toBeDisplayed();
     });
   });
 });
