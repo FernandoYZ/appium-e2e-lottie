@@ -16,9 +16,11 @@
     "test:perf": "wdio run wdio.conf.ts --spec tests/rendimiento/fluidez.perf.ts",
     "report": "allure generate allure-results --clean --open",
     "typecheck": "tsc --noEmit",
+    "lint": "biome lint",
     "doctor": "appium driver doctor uiautomator2"
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.10",
     "@types/mocha": "^10.0.10",
     "@types/node": "^26",
     "@wdio/allure-reporter": "^10.2.0",

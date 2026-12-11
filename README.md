@@ -46,6 +46,7 @@ pnpm report         # abre el reporte de Allure
 | `pnpm test:perf` | Mide la fluidez de los flujos principales en un teléfono real ([docs/fluidez.md](docs/fluidez.md)) |
 | `pnpm report` | Genera y abre el reporte de Allure de la última ejecución |
 | `pnpm typecheck` | Verificación de tipos |
+| `pnpm lint` | Reglas recomendadas de [Biome](https://biomejs.dev) (solo lint, no reformatea) |
 | `pnpm doctor` | Diagnóstico del driver UiAutomator2 |
 
 Un caso o un módulo:
