@@ -44,6 +44,7 @@ pnpm report         # abre el reporte de Allure
 | `pnpm test` | Toda la suite |
 | `pnpm test:smoke` | Solo los casos `@smoke` |
 | `pnpm test:perf` | Mide la fluidez de los flujos principales en un teléfono real ([docs/fluidez.md](docs/fluidez.md)) |
+| `pnpm seed` | Borra Lottie en el teléfono y carga dos años de datos de ejemplo (26 menstruaciones, 568 días registrados) importando una copia generada; `pnpm test` los vuelve a borrar |
 | `pnpm report` | Genera y abre el reporte de Allure de la última ejecución |
 | `pnpm typecheck` | Verificación de tipos |
 | `pnpm lint` | Reglas recomendadas de [Biome](https://biomejs.dev) (solo lint, no reformatea) |
