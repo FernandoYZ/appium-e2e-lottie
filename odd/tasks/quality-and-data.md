@@ -21,7 +21,7 @@ Branch: `chore/suite-cleanup` (from `test/full-coverage`) · Delivery: ask-on-ri
 | T2 | S3 | inline | done | f52e92d; forced-failure probe on the S25 (deleted): Allure result has Screenshot, Page source (9.5 KB) and Logcat (1449 lines, only that test's ~2 s) |
 | T3 | S4 | inline | done | d7c9544; `pnpm lint` 28 files clean; probe file → noDebugger + noDoubleEquals |
 | T4 | S5 | inline | done | Lottie `3920628` + `8de5e53` (branch `test/e2e-test-tags`); suite 96446bc (enforceAppInstall) + 04f93b2. HIS-HIS-002 first read an empty content-desc: merging child texts next to a description made Compose split the tile into two nodes; `clearAndSetSemantics` keeps one. S25 2026-12-11 with local APK (3920628 + fix): 31/31 pass |
-| T5 | S6 unit 1 | inline (map read inline: one screen + system picker) | done, branch `test/backup-cases` | (see L11) |
+| T5 | S6 unit 1 | inline (map read inline: one screen + system picker) | done, branch `test/backup-cases` | `95ab208` |
 | T7 | S6 unit 2 | inline | not started | |
 | T6 | S7 | inline (map: explorer) | done | Lottie `fdfbf17` (wizard, Ajustes row, daily log card, time dialog tags); suite `tests/ajustes/anticonceptivo.spec.ts` AJU-ANT-001..006. S25 2026-12-11: spec 6/6, full suite 37/37; Lottie unit tests green, androidTest compiles |
 
