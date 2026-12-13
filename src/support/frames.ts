@@ -1,6 +1,5 @@
-import { execFileSync } from "node:child_process";
-import { join } from "node:path";
 import { LOTTIE_PACKAGE } from "../data/lottie";
+import { adb } from "./adb";
 
 /** What Android's frame counter (`dumpsys gfxinfo`) reports for Lottie since the last reset. */
 export interface FrameStats {
@@ -14,13 +13,6 @@ export interface FrameStats {
   p99Ms: number;
   slowUiThread: number;
   missedDeadline: number;
-}
-
-function adb(...args: string[]): string {
-  const sdk = process.env.ANDROID_HOME;
-  const executable = sdk ? join(sdk, "platform-tools", "adb") : "adb";
-  const device = process.env.ANDROID_UDID ? ["-s", process.env.ANDROID_UDID] : [];
-  return execFileSync(executable, [...device, ...args], { encoding: "utf8" });
 }
 
 /** Starts counting frames from zero. */

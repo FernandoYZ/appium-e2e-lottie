@@ -6,7 +6,7 @@ Plan de pruebas de **Lottie**, organizado por **módulo › pantalla**. Cada cas
 pnpm test --mochaOpts.grep "REG-DIA-002"
 ```
 
-**Cobertura:** 37 de 37 casos automatizados (100 %): todos pasan con Lottie 0.2.2 (los de Ajustes, Historial y anticonceptivos, con el APK local mientras no salga la release que trae sus tags). La suite encontró 3 bugs en la 0.2.1, ya corregidos (ver [Bugs encontrados](#bugs-encontrados)). La fluidez se mide aparte: [fluidez.md](fluidez.md).
+**Cobertura:** 43 de 43 casos automatizados (100 %): todos pasan con la release v0.2.2 de Lottie. La suite encontró 3 bugs en la 0.2.1, ya corregidos (ver [Bugs encontrados](#bugs-encontrados)). La fluidez se mide aparte: [fluidez.md](fluidez.md).
 
 | Módulo | Casos | ✅ | 🐞 | ⏳ | 📝 |
 |--------|------:|---:|---:|---:|---:|
@@ -15,8 +15,8 @@ pnpm test --mochaOpts.grep "REG-DIA-002"
 | CAL | 6 | 6 | 0 | 0 | 0 |
 | INI | 5 | 5 | 0 | 0 | 0 |
 | HIS | 4 | 4 | 0 | 0 | 0 |
-| AJU | 11 | 11 | 0 | 0 | 0 |
-| **Total** | **37** | **37** | **0** | **0** | **0** |
+| AJU | 17 | 17 | 0 | 0 | 0 |
+| **Total** | **43** | **43** | **0** | **0** | **0** |
 
 **Estado:** ✅ automatizado · ⏳ pendiente · 🐞 bug conocido · 📝 comportamiento por definir.
 **Tipo:** *happy* (el camino esperado) · *unhappy* (entradas inválidas o acciones no permitidas).
@@ -96,6 +96,19 @@ pnpm test --mochaOpts.grep "REG-DIA-002"
 | AJU-AJU-003 | «Ocultar contenido sexual» cambia «Sexo» por «Síntomas» en Inicio | happy | P2 | ✅ |
 | AJU-AJU-004 | Una duración de menstruación fuera de 1 a 12 días muestra un error y no se puede guardar | unhappy | P1 | ✅ |
 | AJU-AJU-005 | Exportar una copia con una contraseña de menos de 8 caracteres muestra un error | unhappy | P4 | ✅ |
+
+### Copia de seguridad · `AJU-COP`
+
+La copia es un archivo cifrado con contraseña. Los casos pasan por el selector de archivos real de Android: los archivos de prueba se llaman `lottie-e2e-*` y se borran del teléfono antes de cada caso y al final.
+
+| ID | Caso | Tipo | Prioridad | Estado |
+|----|------|------|-----------|--------|
+| AJU-COP-001 | Una copia exportada devuelve los datos al importarla después de borrarlos | happy | P1 | ✅ |
+| AJU-COP-002 | Una contraseña incorrecta no importa la copia | unhappy | P1 | ✅ |
+| AJU-COP-003 | Un archivo que no es una copia de Lottie no se importa | unhappy | P1 | ✅ |
+| AJU-COP-004 | Un archivo vacío no se importa | unhappy | P1 | ✅ |
+| AJU-COP-005 | Una copia con un byte cambiado no se importa, aunque la contraseña sea la correcta | unhappy | P1 | ✅ |
+| AJU-COP-006 | Exportar con dos contraseñas distintas muestra un error | unhappy | P4 | ✅ |
 
 ### Anticonceptivo · `AJU-ANT`
 
