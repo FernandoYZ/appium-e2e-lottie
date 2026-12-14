@@ -5,6 +5,9 @@ import { byTag } from "../support/selectors";
 /** Swipes allowed in each direction before giving up on finding an element. */
 const MAX_SWIPES = 12;
 
+/** Pixels kept clear at the bottom of the screen, for the floating tab bar and the system bar. */
+const TAB_BAR_CLEARANCE = 400;
+
 /** What every screen shares: finding elements by their Lottie test tag. */
 export abstract class BaseScreen {
   protected byTag(tag: string) {
@@ -50,11 +53,20 @@ export abstract class BaseScreen {
     return find();
   }
 
-  /** Swipes the screen's vertical list by most of its height; false when there is no list. */
+  /**
+   * Swipes the screen's vertical list by most of its height; false when there is no list.
+   * The lists run behind Lottie's floating tab bar, so the gesture keeps to the area above it:
+   * a swipe that starts on the bar does not scroll the list.
+   */
   private async swipeList(direction: "up" | "down"): Promise<boolean> {
     const list = $("android=new UiSelector().scrollable(true)");
     if (!(await list.isExisting())) return false;
-    await driver.execute("mobile: scrollGesture", { elementId: await list.elementId, direction, percent: 0.6 });
+    const { x, y, width, height } = await driver.getElementRect(await list.elementId);
+    const { height: screenHeight } = await driver.getWindowSize();
+    const bottom = Math.min(y + height, screenHeight - TAB_BAR_CLEARANCE);
+    await driver.execute("mobile: scrollGesture", {
+      left: x, top: y, width, height: Math.max(bottom - y, 1), direction, percent: 0.6,
+    });
     return true;
   }
 

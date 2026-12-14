@@ -1,3 +1,4 @@
+import { browser } from "@wdio/globals";
 import { BaseScreen } from "./BaseScreen";
 
 /** "Ajustes": reminders, cycle, privacy, backup and erasing the data. */
@@ -35,9 +36,11 @@ export class SettingsScreen extends BaseScreen {
     return (await this.scrollTo("settings_contraception_summary")).getText();
   }
 
-  /** «Duración de la menstruación», scrolled into view. */
-  periodLengthField() {
-    return this.scrollTo("settings_period_length");
+  /** «Duración de la menstruación»: its row opens the field in a dialog. */
+  async periodLengthField() {
+    await (await this.scrollTo("settings_period_row")).click();
+    await this.byTag("settings_period_length").waitForDisplayed();
+    return this.byTag("settings_period_length");
   }
 
   /** The line under «Duración de la menstruación»: its error, if any, then the value in use. */
@@ -45,9 +48,9 @@ export class SettingsScreen extends BaseScreen {
     return this.byTag("settings_period_length_support");
   }
 
-  /** «Guardar» of the «Ciclo» card, scrolled into view. */
+  /** «Guardar» of the cycle length dialog. */
   cycleSaveButton() {
-    return this.scrollTo("settings_cycle_save");
+    return this.byTag("settings_cycle_save");
   }
 
   /** «Exportar copia» first asks for a password (at least 8 characters, typed twice). */
@@ -71,6 +74,51 @@ export class SettingsScreen extends BaseScreen {
 
   async continueExport() {
     await this.tapDialogButton("export_dialog_continue");
+  }
+
+  /** «Exportar copia» with a valid password: its dialog closes and the system picker opens to save the file. */
+  async startExport(password: string) {
+    await this.openExport();
+    await this.exportPassword.setValue(password);
+    await this.exportPasswordRepeat.setValue(password);
+    await this.continueExport();
+  }
+
+  /** «Importar copia» first opens the system picker; the password dialog comes after a file is chosen. */
+  async startImport() {
+    await (await this.scrollTo("settings_import")).click();
+  }
+
+  get importPassword() {
+    return this.byTag("import_password");
+  }
+
+  /** «La contraseña no es correcta o el archivo no es una copia de Lottie.», inside the import dialog. */
+  get importError() {
+    return this.byTag("import_wrong_password");
+  }
+
+  /** «Importar» of the import dialog: replaces every current datum with the copy's. */
+  async confirmImport() {
+    await this.tapDialogButton("import_dialog_confirm");
+  }
+
+  /**
+   * The backup card's result line: «Copia exportada.», «Copia importada.» or the file error. It shows
+   * up under «Importar copia», which is often the last row on screen, so the list is scrolled to it.
+   */
+  async backupMessage(): Promise<string> {
+    let text = "";
+    await browser.waitUntil(
+      async () => {
+        const message = await this.scrollTo("settings_backup_message");
+        if (!(await message.isDisplayed())) return false;
+        text = await message.getText();
+        return true;
+      },
+      { timeoutMsg: "the backup card shows no result" },
+    );
+    return text;
   }
 
   /**

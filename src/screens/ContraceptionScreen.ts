@@ -10,15 +10,15 @@ export type ContraceptiveMethod =
   | "quarterly_injection"
   | "implant"
   | "iud"
-  | "custom"
-  | "none";
+  | "custom";
 
 /** Blister types of «Pastilla combinada»: «21+7», «24+4» and «28 continuas». */
 export type PillType = "21_7" | "24_4" | "28";
 
 /**
  * «Método anticonceptivo», opened from the «Anticonceptivo» row of Ajustes: up to three steps
- * (Método → Datos → Recordatorio). «Minipíldora» skips Datos and «Ninguno» saves on the first step.
+ * (Método → Datos → Recordatorio). «Minipíldora» skips Datos. A saved method is removed with
+ * «Quitar método anticonceptivo», under the list of the first step.
  */
 export class ContraceptionScreen extends BaseScreen {
   async waitForOpen() {
@@ -47,6 +47,12 @@ export class ContraceptionScreen extends BaseScreen {
 
   async chooseMethod(method: ContraceptiveMethod) {
     await (await this.scrollTo(`contraception_method_${method}`)).click();
+  }
+
+  /** «Quitar método anticonceptivo», then «Quitar» in its confirmation. */
+  async removeMethod() {
+    await (await this.scrollTo("contraception_remove")).click();
+    await this.byTag("contraception_remove_confirm").click();
   }
 
   async next() {

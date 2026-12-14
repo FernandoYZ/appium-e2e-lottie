@@ -9,7 +9,7 @@ $('android=new UiSelector().resourceId("welcome_start_button")')
 En el código no se escribe ese texto: los Page Objects usan `byTag(tag)` (`src/support/selectors.ts`).
 
 > [!NOTE]
-> Los tags se agregaron en Lottie en el commit `75d32b3` (*feat(e2e): expose Compose test tags as resource ids*) y salieron en la release **v0.2.1**. Los de Ajustes, Historial y el resumen de ciclo vienen del commit `3920628` (*feat(e2e): test tags for Ajustes, Historial and the cycle summary*), y los del registro de anticonceptivos del commit `fdfbf17` (*feat(e2e): test tags for the contraception wizard and its daily log card*), todavía sin release: hasta entonces se prueban con `pnpm apk:local`. Si Lottie agrega o renombra un tag, actualiza esta tabla y el Page Object en el mismo cambio.
+> Los tags se agregaron en Lottie en el commit `75d32b3` (*feat(e2e): expose Compose test tags as resource ids*) y salieron en la release **v0.2.1**. Los de Ajustes, Historial y el resumen de ciclo vienen del commit `3920628` (*feat(e2e): test tags for Ajustes, Historial and the cycle summary*), y los del registro de anticonceptivos del commit `fdfbf17` (*feat(e2e): test tags for the contraception wizard and its daily log card*), y salieron en la release **v0.2.2**. Si Lottie agrega o renombra un tag, actualiza esta tabla y el Page Object en el mismo cambio.
 
 ## Tags fijos
 
@@ -86,6 +86,18 @@ El nombre del recurso de string se ve en `app/src/main/res/values/strings.xml` d
 ## Ventanas aparte
 
 La ficha del día es una hoja inferior (`ModalBottomSheet`) que Android dibuja en su propia ventana. Lottie repite `testTagsAsResourceId` dentro de la hoja para que sus tags también sean `resource-id`. Los diálogos (`AlertDialog`) son también ventanas aparte: Lottie hace lo mismo con `Modifier.exposeTestTags()`.
+
+## Selector de archivos del sistema
+
+«Exportar copia» e «Importar copia» abren el selector de archivos de Android (DocumentsUI), que no es de Lottie y no tiene sus tags. `FilePicker` lo maneja por `resource-id` sin el paquete (`resourceIdMatches(".*:id/…")`), porque el paquete cambia según el fabricante (`com.google.android.documentsui` en el Galaxy S25, `com.android.documentsui` en los emuladores AOSP), y nunca por textos, que siguen el idioma del teléfono.
+
+| Uso | `resource-id` | Elemento |
+|-----|---------------|----------|
+| Guardar | `title` (un `EditText`) · `button1` | Nombre del archivo · «Guardar» |
+| Abrir | `option_menu_search` · `search_src_text` | Lupa · campo de búsqueda |
+| Abrir | `title` con el nombre del archivo | El archivo en los resultados |
+
+Al abrir, el selector empieza en «Recientes», que muestra los archivos personales del dueño del teléfono. Por eso `FilePicker.open` busca el archivo por su nombre de inmediato: así esos archivos no quedan en pantalla ni en la captura de un test fallido.
 
 ## Cómo inspeccionar una pantalla
 

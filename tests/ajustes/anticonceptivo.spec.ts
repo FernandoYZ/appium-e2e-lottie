@@ -138,23 +138,20 @@ describe("Ajustes › Anticonceptivo", () => {
     });
   });
 
-  it("[AJU-ANT-005] «Ninguno» quita el método: Ajustes vuelve a «Añadir» y el registro no pregunta", async () => {
+  it("[AJU-ANT-005] «Quitar método anticonceptivo» quita el método: Ajustes vuelve a «Añadir» y el registro no pregunta", async () => {
     await step("1. Guardar «Minipíldora» y verificar que el registro de hoy pregunta por ella", async () => {
       await saveProgestinPill();
       expect(await settings.contraceptionSummary()).toBe("Minipíldora");
       await openTodaysLog();
       expect(await log.contraceptionQuestion()).toBe("¿Tomaste la pastilla?");
     });
-    await step("2. Volver a «Anticonceptivo», elegir «Ninguno» y guardar en el primer paso", async () => {
+    await step("2. Volver a «Anticonceptivo», tocar «Quitar método anticonceptivo» y confirmar con «Quitar»", async () => {
       await log.goBack();
       await home.waitForOpen();
       await navigation.goTo("settings");
       await settings.waitForOpen();
       await openContraception();
-      await contraception.chooseMethod("none");
-      await expect(contraception.stepCounter).toHaveText("Paso 1 de 1");
-      await expect(contraception.nextLabel).toHaveText("Guardar");
-      await contraception.next();
+      await contraception.removeMethod();
     });
     await step("3. Verificar: Ajustes muestra «Añadir» y el registro de hoy ya no tiene la tarjeta", async () => {
       await settings.waitForOpen();

@@ -64,7 +64,7 @@ describe("Ajustes › Ajustes", () => {
   });
 
   it("[AJU-AJU-004] una duración de menstruación fuera de 1 a 12 días muestra un error y no se puede guardar", async () => {
-    await step("1. Escribir 13 en «Duración de la menstruación»", async () => {
+    await step("1. Abrir «Duración de la menstruación» y escribir 13", async () => {
       await (await settings.periodLengthField()).setValue("13");
     });
     await step("2. Verificar: «Debe estar entre 1 y 12 días.» y «Guardar» deshabilitado", async () => {
