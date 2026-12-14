@@ -36,9 +36,11 @@ export class SettingsScreen extends BaseScreen {
     return (await this.scrollTo("settings_contraception_summary")).getText();
   }
 
-  /** «Duración de la menstruación», scrolled into view. */
-  periodLengthField() {
-    return this.scrollTo("settings_period_length");
+  /** «Duración de la menstruación»: its row opens the field in a dialog. */
+  async periodLengthField() {
+    await (await this.scrollTo("settings_period_row")).click();
+    await this.byTag("settings_period_length").waitForDisplayed();
+    return this.byTag("settings_period_length");
   }
 
   /** The line under «Duración de la menstruación»: its error, if any, then the value in use. */
@@ -46,9 +48,9 @@ export class SettingsScreen extends BaseScreen {
     return this.byTag("settings_period_length_support");
   }
 
-  /** «Guardar» of the «Ciclo» card, scrolled into view. */
+  /** «Guardar» of the cycle length dialog. */
   cycleSaveButton() {
-    return this.scrollTo("settings_cycle_save");
+    return this.byTag("settings_cycle_save");
   }
 
   /** «Exportar copia» first asks for a password (at least 8 characters, typed twice). */

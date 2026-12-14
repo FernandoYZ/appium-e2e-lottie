@@ -118,7 +118,7 @@ La copia es un archivo cifrado con contraseña. Los casos pasan por el selector 
 | AJU-ANT-002 | «Siguiente» espera a que se elija un método y, en «Datos», una fecha | unhappy | P1 | ✅ |
 | AJU-ANT-003 | «Implante» solo acepta de 1 a 12 años de duración | unhappy | P1 | ✅ |
 | AJU-ANT-004 | «Minipíldora» no pide datos: pasa del método al recordatorio | happy | P1 | ✅ |
-| AJU-ANT-005 | «Ninguno» quita el método: Ajustes vuelve a «Añadir» y el registro no pregunta | happy | P1 | ✅ |
+| AJU-ANT-005 | «Quitar método anticonceptivo» quita el método: Ajustes vuelve a «Añadir» y el registro no pregunta | happy | P1 | ✅ |
 | AJU-ANT-006 | Con «Ocultar contenido sexual», Inicio marca el anticonceptivo del día y el registro lo refleja | happy | P2 | ✅ |
 
 ## Bugs encontrados
