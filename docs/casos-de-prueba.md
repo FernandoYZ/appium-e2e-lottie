@@ -6,7 +6,7 @@ Plan de pruebas de **Lottie**, organizado por **módulo › pantalla**. Cada cas
 pnpm test --mochaOpts.grep "REG-DIA-002"
 ```
 
-**Cobertura:** 43 de 43 casos automatizados (100 %): todos pasan con la release v0.2.2 de Lottie. La suite encontró 3 bugs en la 0.2.1, ya corregidos (ver [Bugs encontrados](#bugs-encontrados)). La fluidez se mide aparte: [fluidez.md](fluidez.md).
+**Cobertura:** 43 de 43 casos automatizados (100 %): todos pasan con la release v0.3.0 de Lottie. La suite encontró 3 bugs en la 0.2.1, ya corregidos (ver [Bugs encontrados](#bugs-encontrados)). La fluidez se mide aparte: [fluidez.md](fluidez.md).
 
 | Módulo | Casos | ✅ | 🐞 | ⏳ | 📝 |
 |--------|------:|---:|---:|---:|---:|
