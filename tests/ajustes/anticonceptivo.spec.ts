@@ -1,11 +1,12 @@
 import { expect } from "@wdio/globals";
 import { completeOnboarding } from "../../src/flows/onboarding";
-import { ContraceptionScreen } from "../../src/screens/ContraceptionScreen";
+import { CalendarScreen } from "../../src/screens/CalendarScreen";
+import { ContraceptionScreen, type ContraceptiveMethod } from "../../src/screens/ContraceptionScreen";
 import { DailyLogScreen } from "../../src/screens/DailyLogScreen";
 import { HomeScreen } from "../../src/screens/HomeScreen";
 import { NavigationBar } from "../../src/screens/NavigationBar";
 import { SettingsScreen } from "../../src/screens/SettingsScreen";
-import { deviceToday, grantNotifications, resetApp } from "../../src/support/app";
+import { deviceToday, grantNotifications, plusDays, resetApp } from "../../src/support/app";
 import { step } from "../../src/support/step";
 
 describe("Ajustes › Anticonceptivo", () => {
@@ -14,6 +15,7 @@ describe("Ajustes › Anticonceptivo", () => {
   const contraception = new ContraceptionScreen();
   const home = new HomeScreen();
   const log = new DailyLogScreen();
+  const calendar = new CalendarScreen();
 
   beforeEach(async () => {
     await resetApp();
@@ -36,6 +38,34 @@ describe("Ajustes › Anticonceptivo", () => {
     await contraception.reminderSwitch.click();
     await contraception.next();
     await settings.waitForOpen();
+  }
+
+  /** Leaves the reminder off, saves and opens Calendario. */
+  async function saveAndOpenCalendar() {
+    await contraception.next();
+    await contraception.reminderSwitch.click();
+    await contraception.next();
+    await settings.waitForOpen();
+    await navigation.goTo("calendar");
+    await calendar.waitForOpen();
+  }
+
+  async function chooseMethodAndOpenData(method: ContraceptiveMethod) {
+    await openContraception();
+    await contraception.chooseMethod(method);
+    await contraception.next();
+  }
+
+  /** Marks today's contraceptive in its daily log and comes back to Calendario. */
+  async function markTodayAndOpenCalendar() {
+    await openTodaysLog();
+    await log.contraceptionQuestion();
+    await log.contraceptionSwitch.click();
+    expect(await log.isContraceptionDone()).toBe(true);
+    await log.goBack();
+    await home.waitForOpen();
+    await navigation.goTo("calendar");
+    await calendar.waitForOpen();
   }
 
   async function openTodaysLog() {
@@ -178,6 +208,45 @@ describe("Ajustes › Anticonceptivo", () => {
       await home.openDailyLog();
       await log.waitForOpen();
       expect(await log.isContraceptionDone()).toBe(true);
+    });
+  });
+
+  it("[AJU-ANT-007] «Parche»: Calendario muestra los días de cambio y el de hoy como registrado", async () => {
+    const today = await deviceToday();
+    await step("1. Guardar «Parche» con hoy como día del primer parche y abrir Calendario", async () => {
+      await chooseMethodAndOpenData("patch");
+      await contraception.chooseToday();
+      await saveAndOpenCalendar();
+    });
+    await step("2. Verificar: hoy toca poner el parche y en 7 días, cambiarlo", async () => {
+      expect(await calendar.dayDescription(today)).toContain("toca poner un parche nuevo");
+      expect(await calendar.dayDescription(plusDays(today, 7))).toContain("toca cambiar el parche");
+    });
+    await step("3. Marcar el anticonceptivo en el registro de hoy", markTodayAndOpenCalendar);
+    await step("4. Verificar: hoy figura «anticonceptivo registrado»", async () => {
+      expect(await calendar.dayDescription(today)).toContain("anticonceptivo registrado");
+    });
+  });
+
+  it("[AJU-ANT-008] una fecha que pasó sin registro queda atrasada en Calendario hasta que se registra", async () => {
+    const today = await deviceToday();
+    const missed = plusDays(today, -6);
+    const next = plusDays(today, 4);
+    await step("1. Guardar «Personalizado» cada 10 días desde hace 16 días y abrir Calendario", async () => {
+      await chooseMethodAndOpenData("custom");
+      await contraception.chooseDate(plusDays(today, -16));
+      await contraception.intervalField.setValue("10");
+      await saveAndOpenCalendar();
+    });
+    await step("2. Verificar: hace 6 días figura atrasado y en 4 días toca el siguiente", async () => {
+      expect(await calendar.dayDescription(missed)).toContain("anticonceptivo atrasado o sin registrar");
+      expect(await calendar.dayDescription(next)).toContain("toca el anticonceptivo");
+    });
+    await step("3. Marcar el anticonceptivo en el registro de hoy", markTodayAndOpenCalendar);
+    await step("4. Verificar: ya no hay atraso y el siguiente se cuenta desde hoy", async () => {
+      expect(await calendar.dayDescription(missed)).not.toContain("anticonceptivo");
+      expect(await calendar.dayDescription(next)).not.toContain("anticonceptivo");
+      expect(await calendar.dayDescription(plusDays(today, 10))).toContain("toca el anticonceptivo");
     });
   });
 });

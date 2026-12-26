@@ -26,6 +26,16 @@ export class SettingsScreen extends BaseScreen {
     await (await this.scrollTo("settings_hide_sexual")).click();
   }
 
+  /** «Avisar de versiones nuevas»: the monthly check, on by default. */
+  async toggleUpdateCheck() {
+    await (await this.scrollTo("settings_update_check")).click();
+  }
+
+  async isUpdateCheckOn(): Promise<boolean> {
+    await this.scrollTo("settings_update_check");
+    return this.isChecked("settings_update_check");
+  }
+
   /** The «Anticonceptivo» row of «Recordatorios»: opens «Método anticonceptivo». */
   async openContraception() {
     await (await this.scrollTo("settings_contraception")).click();

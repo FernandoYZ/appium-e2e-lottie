@@ -96,6 +96,7 @@ pnpm test --mochaOpts.grep "REG-DIA-002"
 | AJU-AJU-003 | «Ocultar contenido sexual» cambia «Sexo» por «Síntomas» en Inicio | happy | P2 | ✅ |
 | AJU-AJU-004 | Una duración de menstruación fuera de 1 a 12 días muestra un error y no se puede guardar | unhappy | P1 | ✅ |
 | AJU-AJU-005 | Exportar una copia con una contraseña de menos de 8 caracteres muestra un error | unhappy | P4 | ✅ |
+| AJU-AJU-006 | «Avisar de versiones nuevas» viene activado y, al apagarlo, queda apagado | happy | P2 | ✅ |
 
 ### Copia de seguridad · `AJU-COP`
 
@@ -120,6 +121,8 @@ La copia es un archivo cifrado con contraseña. Los casos pasan por el selector 
 | AJU-ANT-004 | «Minipíldora» no pide datos: pasa del método al recordatorio | happy | P1 | ✅ |
 | AJU-ANT-005 | «Quitar método anticonceptivo» quita el método: Ajustes vuelve a «Añadir» y el registro no pregunta | happy | P1 | ✅ |
 | AJU-ANT-006 | Con «Ocultar contenido sexual», Inicio marca el anticonceptivo del día y el registro lo refleja | happy | P2 | ✅ |
+| AJU-ANT-007 | «Parche»: Calendario muestra los días de cambio y el de hoy como registrado | happy | P1 | ✅ |
+| AJU-ANT-008 | Una fecha que pasó sin registro queda atrasada en Calendario hasta que se registra | unhappy | P1 | ✅ |
 
 ## Bugs encontrados
 

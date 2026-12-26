@@ -48,6 +48,7 @@ En el código no se escribe ese texto: los Page Objects usan `byTag(tag)` (`src/
 | Historial | `history_tile_cycle_info` · `history_tile_cycle_info_text` (igual con `period`) | ⓘ de la tarjeta (solo sin media) · texto del diálogo |
 | Resumen de un ciclo | `summary_log_today` | «Registrar hoy» (ciclo actual sin días registrados) |
 | Ajustes | `settings_contraception` · `settings_contraception_summary` | Fila «Anticonceptivo» de «Recordatorios» · su segunda línea («Añadir» o el resumen del método) |
+| Ajustes | `settings_update_check` · `settings_update_available` | «Avisar de versiones nuevas» (estado en `checked`) · fila «Hay una versión nueva de Lottie», solo cuando la hay |
 | Método anticonceptivo | `contraception_screen` · `contraception_back` · `contraception_step` · `contraception_step_title` | Pantalla · «Volver» · «Paso 1 de 3» · «Método» / «Datos» / «Recordatorio» |
 | Método anticonceptivo | `contraception_next` · `contraception_next_label` · `contraception_previous` | Botón «Siguiente» (en el último paso, «Guardar») · su texto · «Atrás» |
 | Método anticonceptivo, «Datos» | `contraception_date` · `contraception_date_label` · `contraception_date_value` | Fila de la fecha · qué fecha pide · «Elegir fecha» o la fecha elegida |
