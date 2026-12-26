@@ -70,6 +70,14 @@ export abstract class BaseScreen {
     return true;
   }
 
+  /**
+   * Waits until a screen left behind is gone. During the change both screens are in the tree for a
+   * moment, and Inicio and Calendario give their days the same tags (`day_2026-12-26`).
+   */
+  protected async waitUntilGone(tag: string) {
+    await this.byTag(tag).waitForExist({ reverse: true });
+  }
+
   /** Waits until an element is on screen and its position holds still, i.e. no animation moves it. */
   protected async waitUntilStill(element: ChainablePromiseElement) {
     await element.waitForDisplayed();

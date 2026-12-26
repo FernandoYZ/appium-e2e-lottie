@@ -22,6 +22,7 @@ export class HomeScreen extends BaseScreen {
 
   async waitForOpen() {
     await this.ring.waitForDisplayed();
+    await this.waitUntilGone("calendar_edit");
   }
 
   /**
