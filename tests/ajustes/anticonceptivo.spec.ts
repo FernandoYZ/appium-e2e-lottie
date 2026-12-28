@@ -143,7 +143,7 @@ describe("Ajustes › Anticonceptivo", () => {
       await expect(contraception.nextButton).toBeDisabled();
     });
     await step("3. Corregir a 5 años, desactivar el recordatorio y guardar", async () => {
-      await contraception.yearsField.setValue("5");
+      await contraception.replaceYears("5");
       await expect(contraception.yearsError).not.toBeDisplayed();
       await contraception.next();
       await contraception.reminderSwitch.click();

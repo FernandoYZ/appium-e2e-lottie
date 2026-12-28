@@ -1,4 +1,4 @@
-import { $ } from "@wdio/globals";
+import { $, browser } from "@wdio/globals";
 import { BaseScreen } from "./BaseScreen";
 
 /** Lottie's methods, by the part of their test tag after "contraception_method_". */
@@ -109,6 +109,20 @@ export class ContraceptionScreen extends BaseScreen {
   /** «Años de duración» of «Implante» and «DIU»: from 1 to 12. */
   get yearsField() {
     return this.byTag("contraception_years");
+  }
+
+  /**
+   * Replaces the years already typed. On a slow emulator the new text can arrive before the old one is
+   * cleared ("13" and "5" became "135"), so it types again until the field holds the new value.
+   */
+  async replaceYears(years: string) {
+    await browser.waitUntil(
+      async () => {
+        await this.yearsField.setValue(years);
+        return (await this.yearsField.getText()) === years;
+      },
+      { interval: 500, timeoutMsg: `the years field did not take "${years}"` },
+    );
   }
 
   get yearsError() {
