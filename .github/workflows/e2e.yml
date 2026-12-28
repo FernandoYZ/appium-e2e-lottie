@@ -46,7 +46,11 @@ jobs:
           target: google_apis
           arch: x86_64
           disable-animations: true
-          script: pnpm test
+          # A system app that hangs on the slow emulator, such as the launcher, must not cover Lottie with
+          # its "isn't responding" dialog. If Lottie itself crashes, its test still fails.
+          script: |
+            adb shell settings put global hide_error_dialogs 1
+            pnpm test
 
       - name: Upload Allure results
         if: always()
