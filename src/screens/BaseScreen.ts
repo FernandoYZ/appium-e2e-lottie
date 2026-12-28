@@ -41,13 +41,18 @@ export abstract class BaseScreen {
   }
 
   /** `target` is a UiSelector expression, such as `new UiSelector().resourceId("day_2026-12-05")`. */
-  private async scrollToMatch(target: string) {
+  protected async scrollToMatch(target: string) {
     const find = () => $(`android=${target}`);
     if (await find().isDisplayed()) return find();
+    // Calendario loads earlier months for ever, so going up may stop far above the start: the way
+    // down gets as many swipes more, or it would only come back to where it began.
+    let swipesUp = 0;
     for (const direction of ["up", "down"] as const) {
+      const limit = direction === "up" ? MAX_SWIPES : swipesUp + MAX_SWIPES;
       let previousScreen = "";
-      for (let swipe = 0; swipe < MAX_SWIPES; swipe++) {
+      for (let swipe = 0; swipe < limit; swipe++) {
         if (!(await this.swipeList(direction))) break;
+        if (direction === "up") swipesUp++;
         if (await find().isDisplayed()) return find();
         // Compose does not report reliably whether a list can scroll further, so the list is
         // considered at its end when a swipe leaves the screen unchanged.

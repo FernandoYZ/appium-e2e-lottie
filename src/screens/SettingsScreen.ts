@@ -126,7 +126,8 @@ export class SettingsScreen extends BaseScreen {
         text = await message.getText();
         return true;
       },
-      { timeoutMsg: "the backup card shows no result" },
+      // One pass over the whole list takes longer than the default wait on a small, slow screen.
+      { timeout: 60_000, timeoutMsg: "the backup card shows no result" },
     );
     return text;
   }

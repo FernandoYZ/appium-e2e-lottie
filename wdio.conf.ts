@@ -23,6 +23,8 @@ export const config: WebdriverIO.Config = {
       "appium:appPackage": LOTTIE_PACKAGE,
       "appium:appActivity": ".MainActivity",
       ...(process.env.ANDROID_UDID ? { "appium:udid": process.env.ANDROID_UDID } : {}),
+      // CI's emulator starts in English, and the system date picker follows the phone's language.
+      ...(process.env.CI ? { "appium:language": "es", "appium:locale": "ES" } : {}),
       // The session installs the APK if needed and clears its data; resetApp() clears it again before each test.
       "appium:noReset": false,
       // Always install the APK under test: a local build keeps the release's versionCode, and

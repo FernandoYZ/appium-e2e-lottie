@@ -63,8 +63,8 @@ export class DailyLogScreen extends BaseScreen {
 
   /** Water in liters as Lottie shows it, such as "0 L" or "0,25 L" (each «+» adds 0,25 L). */
   async waterAmount(): Promise<string> {
-    await this.scrollTo("daily_log_water_add");
-    return $('android=new UiSelector().textMatches("^[0-9]+(,[0-9]+)? L$")').getText();
+    // Scrolls to the amount itself: the row's buttons can peek in at the bottom while it is still hidden.
+    return (await this.scrollToMatch('new UiSelector().textMatches("^[0-9]+(,[0-9]+)? L$")')).getText();
   }
 
   async waterAddButton() {
