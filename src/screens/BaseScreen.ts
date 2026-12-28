@@ -8,6 +8,9 @@ const MAX_SWIPES = 12;
 /** Kept clear at the bottom of the screen, in dp, for the floating tab bar and the system bar. */
 const TAB_BAR_CLEARANCE_DP = 133;
 
+/** Kept clear at the top, in dp: a swipe down that starts on the status bar opens the notification shade. */
+const STATUS_BAR_CLEARANCE_DP = 48;
+
 /** Android's baseline density, where 1 dp is 1 pixel. */
 const BASELINE_DPI = 160;
 
@@ -68,10 +71,11 @@ export abstract class BaseScreen {
     if (rects.length === 0) return false;
     const { x, y, width, height } = rects.reduce((tallest, rect) => (rect.height > tallest.height ? rect : tallest));
     const { height: screenHeight } = await driver.getWindowSize();
-    const clearance = Math.round((TAB_BAR_CLEARANCE_DP * Number(await driver.getDisplayDensity())) / BASELINE_DPI);
-    const bottom = Math.min(y + height, screenHeight - clearance);
+    const scale = Number(await driver.getDisplayDensity()) / BASELINE_DPI;
+    const top = Math.max(y, Math.round(STATUS_BAR_CLEARANCE_DP * scale));
+    const bottom = Math.min(y + height, screenHeight - Math.round(TAB_BAR_CLEARANCE_DP * scale));
     await driver.execute("mobile: scrollGesture", {
-      left: x, top: y, width, height: Math.max(bottom - y, 1), direction, percent: 0.6,
+      left: x, top, width, height: Math.max(bottom - top, 1), direction, percent: 0.6,
     });
     return true;
   }
