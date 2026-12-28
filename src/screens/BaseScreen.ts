@@ -5,8 +5,11 @@ import { byTag } from "../support/selectors";
 /** Swipes allowed in each direction before giving up on finding an element. */
 const MAX_SWIPES = 12;
 
-/** Pixels kept clear at the bottom of the screen, for the floating tab bar and the system bar. */
-const TAB_BAR_CLEARANCE = 400;
+/** Kept clear at the bottom of the screen, in dp, for the floating tab bar and the system bar. */
+const TAB_BAR_CLEARANCE_DP = 133;
+
+/** Android's baseline density, where 1 dp is 1 pixel. */
+const BASELINE_DPI = 160;
 
 /** What every screen shares: finding elements by their Lottie test tag. */
 export abstract class BaseScreen {
@@ -63,7 +66,8 @@ export abstract class BaseScreen {
     if (!(await list.isExisting())) return false;
     const { x, y, width, height } = await driver.getElementRect(await list.elementId);
     const { height: screenHeight } = await driver.getWindowSize();
-    const bottom = Math.min(y + height, screenHeight - TAB_BAR_CLEARANCE);
+    const clearance = Math.round((TAB_BAR_CLEARANCE_DP * Number(await driver.getDisplayDensity())) / BASELINE_DPI);
+    const bottom = Math.min(y + height, screenHeight - clearance);
     await driver.execute("mobile: scrollGesture", {
       left: x, top: y, width, height: Math.max(bottom - y, 1), direction, percent: 0.6,
     });
