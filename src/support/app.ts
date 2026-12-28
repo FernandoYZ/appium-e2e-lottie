@@ -9,6 +9,10 @@ import { adb } from "./adb";
 export async function resetApp(): Promise<void> {
   await driver.terminateApp(LOTTIE_PACKAGE);
   await driver.execute("mobile: clearApp", { appId: LOTTIE_PACKAGE });
+  // CI's emulator is in English, and the date picker follows the language. Only Lottie changes to Spanish:
+  // changing the whole emulator left it covered by a hung launcher or a black screen in some runs.
+  // Clearing the app's data also clears this setting.
+  if (process.env.CI) adb("shell", "cmd", "locale", "set-app-locales", LOTTIE_PACKAGE, "--locales", "es-ES");
   await driver.activateApp(LOTTIE_PACKAGE);
 }
 
