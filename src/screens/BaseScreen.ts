@@ -1,4 +1,4 @@
-import { $, browser, driver } from "@wdio/globals";
+import { $, $$, browser, driver } from "@wdio/globals";
 import type { ChainablePromiseElement } from "webdriverio";
 import { byTag } from "../support/selectors";
 
@@ -62,9 +62,11 @@ export abstract class BaseScreen {
    * a swipe that starts on the bar does not scroll the list.
    */
   private async swipeList(direction: "up" | "down"): Promise<boolean> {
-    const list = $("android=new UiSelector().scrollable(true)");
-    if (!(await list.isExisting())) return false;
-    const { x, y, width, height } = await driver.getElementRect(await list.elementId);
+    // A page can hold a smaller scrollable, such as the month pager of «Configuración inicial»: the page is the tallest.
+    const lists = await $$("android=new UiSelector().scrollable(true)").getElements();
+    const rects = await Promise.all([...lists].map((list) => driver.getElementRect(list.elementId)));
+    if (rects.length === 0) return false;
+    const { x, y, width, height } = rects.reduce((tallest, rect) => (rect.height > tallest.height ? rect : tallest));
     const { height: screenHeight } = await driver.getWindowSize();
     const clearance = Math.round((TAB_BAR_CLEARANCE_DP * Number(await driver.getDisplayDensity())) / BASELINE_DPI);
     const bottom = Math.min(y + height, screenHeight - clearance);
