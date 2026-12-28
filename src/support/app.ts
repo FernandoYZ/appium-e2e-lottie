@@ -1,5 +1,6 @@
 import { driver } from "@wdio/globals";
 import { LOTTIE_PACKAGE } from "../data/lottie";
+import { adb } from "./adb";
 
 /**
  * Clears Lottie's data and opens it again, so every test starts at the welcome screen
@@ -27,6 +28,25 @@ export function longDate(isoDate: string): string {
 /** Whether an ISO date falls on a Monday, the first day of Home's week strip. */
 export function isMonday(isoDate: string): boolean {
   return new Date(`${isoDate}T12:00:00Z`).getUTCDay() === 1;
+}
+
+/** The first and the last time zone to change day: at any moment, at least one of them is not on a Monday. */
+const DAY_EDGE_TIME_ZONES = ["Pacific/Kiritimati", "Pacific/Pago_Pago"];
+
+/**
+ * Moves the device to a time zone where it is not Monday, for tests that need a past day in Home's week
+ * strip. Returns the function that puts the time zone back; on any other day nothing changes.
+ */
+export async function leaveMonday(): Promise<() => void> {
+  if (!isMonday(await deviceToday())) return () => {};
+  const original = adb("shell", "getprop", "persist.sys.timezone").trim();
+  const setTimeZone = (zone: string) => adb("shell", "cmd", "alarm", "set-timezone", zone);
+  for (const zone of DAY_EDGE_TIME_ZONES) {
+    setTimeZone(zone);
+    if (!isMonday(await deviceToday())) return () => void setTimeZone(original);
+  }
+  setTimeZone(original);
+  throw new Error("The device is still on a Monday: it did not take the new time zone.");
 }
 
 /** A day of the month before an ISO date's month ("2026-12-05", 10 → "2026-11-10"). */

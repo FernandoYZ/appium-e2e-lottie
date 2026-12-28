@@ -4,7 +4,7 @@ import { DailyLogScreen } from "../../src/screens/DailyLogScreen";
 import { HomeScreen } from "../../src/screens/HomeScreen";
 import { NavigationBar } from "../../src/screens/NavigationBar";
 import { SettingsScreen } from "../../src/screens/SettingsScreen";
-import { deviceToday, isMonday, longDate, plusDays, resetApp } from "../../src/support/app";
+import { deviceToday, leaveMonday, longDate, plusDays, resetApp } from "../../src/support/app";
 import { step } from "../../src/support/step";
 
 describe("Inicio › Inicio", () => {
@@ -13,10 +13,16 @@ describe("Inicio › Inicio", () => {
   const navigation = new NavigationBar();
   const settings = new SettingsScreen();
   let today: string;
+  let restoreTimeZone = () => {};
 
   beforeEach(async () => {
     await resetApp();
     today = await deviceToday();
+  });
+
+  afterEach(() => {
+    restoreTimeZone();
+    restoreTimeZone = () => {};
   });
 
   it("[INI-INI-001] «Menstruación» marca hoy como inicio y «Deshacer» lo revierte", async () => {
@@ -41,9 +47,11 @@ describe("Inicio › Inicio", () => {
     });
   });
 
-  it("[INI-INI-002] elegir otro día en la franja de la semana y registrarlo desde «Registrar día»", async function () {
-    // The strip runs Monday to Sunday: on a Monday there is no past day to choose.
-    if (isMonday(today)) this.skip();
+  it("[INI-INI-002] elegir otro día en la franja de la semana y registrarlo desde «Registrar día»", async () => {
+    // The strip runs Monday to Sunday: on a Monday there is no past day to choose, so the test leaves it.
+    restoreTimeZone = await leaveMonday();
+    await resetApp();
+    today = await deviceToday();
     const yesterday = plusDays(today, -1);
 
     await step("1. Completar la configuración inicial con una menstruación que empieza hoy", async () => {
