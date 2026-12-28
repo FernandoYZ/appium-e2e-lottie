@@ -29,8 +29,12 @@ export class SetupScreen extends BaseScreen {
     await this.saveButton.waitForDisplayed();
   }
 
-  /** Waits for the month to stop sliding (after «Mes anterior») so the tap lands on the day. */
+  /**
+   * Waits for the month to stop sliding (after «Mes anterior») so the tap lands on the day. On a small
+   * screen the last weeks of the month start below the fold, so the page is scrolled to the day first.
+   */
   async markDay(isoDate: string) {
+    await this.scrollTo(`day_${isoDate}`);
     await this.waitUntilStill(this.day(isoDate));
     await this.day(isoDate).click();
   }

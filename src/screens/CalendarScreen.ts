@@ -22,6 +22,7 @@ export class CalendarScreen extends BaseScreen {
 
   async waitForOpen() {
     await this.editButton.waitForDisplayed();
+    await this.waitUntilGone("home_log_day_button");
   }
 
   /**

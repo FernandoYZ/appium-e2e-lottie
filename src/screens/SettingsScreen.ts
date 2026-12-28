@@ -26,6 +26,16 @@ export class SettingsScreen extends BaseScreen {
     await (await this.scrollTo("settings_hide_sexual")).click();
   }
 
+  /** «Avisar de versiones nuevas»: the monthly check, on by default. */
+  async toggleUpdateCheck() {
+    await (await this.scrollTo("settings_update_check")).click();
+  }
+
+  async isUpdateCheckOn(): Promise<boolean> {
+    await this.scrollTo("settings_update_check");
+    return this.isChecked("settings_update_check");
+  }
+
   /** The «Anticonceptivo» row of «Recordatorios»: opens «Método anticonceptivo». */
   async openContraception() {
     await (await this.scrollTo("settings_contraception")).click();
@@ -116,7 +126,8 @@ export class SettingsScreen extends BaseScreen {
         text = await message.getText();
         return true;
       },
-      { timeoutMsg: "the backup card shows no result" },
+      // One pass over the whole list takes longer than the default wait on a small, slow screen.
+      { timeout: 60_000, timeoutMsg: "the backup card shows no result" },
     );
     return text;
   }

@@ -1,3 +1,4 @@
+import { $ } from "@wdio/globals";
 import { BaseScreen } from "./BaseScreen";
 
 /** Lottie's methods, by the part of their test tag after "contraception_method_". */
@@ -76,6 +77,29 @@ export class ContraceptionScreen extends BaseScreen {
     await this.waitUntilStill(accept);
     await accept.click();
     await accept.waitForDisplayed({ reverse: true });
+  }
+
+  /** Opens the date picker and chooses a day of this month or an earlier one (ISO date). */
+  async chooseDate(isoDate: string) {
+    const [year, month, day] = isoDate.split("-").map(Number);
+    const monthName = new Intl.DateTimeFormat("es", { month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(year, month - 1, day)));
+    // The picker reads each day as «Jueves, 10 de diciembre de 2026».
+    const dayCell = $(`android=new UiSelector().textContains(", ${day} de ${monthName} de ${year}")`);
+    await (await this.scrollTo("contraception_date")).click();
+    const accept = this.byTag("contraception_date_ok");
+    await this.waitUntilStill(accept);
+    for (let back = 0; back < 12 && !(await dayCell.isExisting()); back++) {
+      await $('android=new UiSelector().descriptionContains("mes anterior")').click();
+      await this.waitUntilStill(accept);
+    }
+    await dayCell.click();
+    await accept.click();
+    await accept.waitForDisplayed({ reverse: true });
+  }
+
+  /** «Cada cuántos días» of «Personalizado». */
+  get intervalField() {
+    return this.byTag("contraception_interval");
   }
 
   async choosePillType(type: PillType) {

@@ -1,4 +1,5 @@
-import { expect } from "@wdio/globals";
+import { browser, driver, expect } from "@wdio/globals";
+import { LOTTIE_PACKAGE } from "../../src/data/lottie";
 import { completeOnboarding } from "../../src/flows/onboarding";
 import { CalendarScreen } from "../../src/screens/CalendarScreen";
 import { HomeScreen } from "../../src/screens/HomeScreen";
@@ -84,6 +85,23 @@ describe("Ajustes › Ajustes", () => {
     });
     await step("3. Verificar: «La contraseña debe tener al menos 8 caracteres.»", async () => {
       await expect(settings.exportPasswordError).toHaveText("La contraseña debe tener al menos 8 caracteres.");
+    });
+  });
+
+  it("[AJU-AJU-006] «Avisar de versiones nuevas» viene activado y, al apagarlo, queda apagado", async () => {
+    await step("1. Verificar: el interruptor está activado", async () => {
+      expect(await settings.isUpdateCheckOn()).toBe(true);
+    });
+    await step("2. Apagarlo, cerrar Lottie y volver a Ajustes", async () => {
+      await settings.toggleUpdateCheck();
+      await browser.waitUntil(async () => !(await settings.isUpdateCheckOn()));
+      await driver.terminateApp(LOTTIE_PACKAGE);
+      await driver.activateApp(LOTTIE_PACKAGE);
+      await navigation.goTo("settings");
+      await settings.waitForOpen();
+    });
+    await step("3. Verificar: sigue apagado", async () => {
+      expect(await settings.isUpdateCheckOn()).toBe(false);
     });
   });
 });

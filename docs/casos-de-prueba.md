@@ -6,7 +6,7 @@ Plan de pruebas de **Lottie**, organizado por **módulo › pantalla**. Cada cas
 pnpm test --mochaOpts.grep "REG-DIA-002"
 ```
 
-**Cobertura:** 43 de 43 casos automatizados (100 %): todos pasan con la release v0.3.0 de Lottie. La suite encontró 3 bugs en la 0.2.1, ya corregidos (ver [Bugs encontrados](#bugs-encontrados)). La fluidez se mide aparte: [fluidez.md](fluidez.md).
+**Cobertura:** 46 de 46 casos automatizados (100 %), contra la release v0.4.0 de Lottie. La suite encontró 3 bugs en la 0.2.1, ya corregidos (ver [Bugs encontrados](#bugs-encontrados)). La fluidez se mide aparte: [fluidez.md](fluidez.md).
 
 | Módulo | Casos | ✅ | 🐞 | ⏳ | 📝 |
 |--------|------:|---:|---:|---:|---:|
@@ -15,8 +15,8 @@ pnpm test --mochaOpts.grep "REG-DIA-002"
 | CAL | 6 | 6 | 0 | 0 | 0 |
 | INI | 5 | 5 | 0 | 0 | 0 |
 | HIS | 4 | 4 | 0 | 0 | 0 |
-| AJU | 17 | 17 | 0 | 0 | 0 |
-| **Total** | **43** | **43** | **0** | **0** | **0** |
+| AJU | 20 | 20 | 0 | 0 | 0 |
+| **Total** | **46** | **46** | **0** | **0** | **0** |
 
 **Estado:** ✅ automatizado · ⏳ pendiente · 🐞 bug conocido · 📝 comportamiento por definir.
 **Tipo:** *happy* (el camino esperado) · *unhappy* (entradas inválidas o acciones no permitidas).
@@ -96,6 +96,7 @@ pnpm test --mochaOpts.grep "REG-DIA-002"
 | AJU-AJU-003 | «Ocultar contenido sexual» cambia «Sexo» por «Síntomas» en Inicio | happy | P2 | ✅ |
 | AJU-AJU-004 | Una duración de menstruación fuera de 1 a 12 días muestra un error y no se puede guardar | unhappy | P1 | ✅ |
 | AJU-AJU-005 | Exportar una copia con una contraseña de menos de 8 caracteres muestra un error | unhappy | P4 | ✅ |
+| AJU-AJU-006 | «Avisar de versiones nuevas» viene activado y, al apagarlo, queda apagado | happy | P2 | ✅ |
 
 ### Copia de seguridad · `AJU-COP`
 
@@ -120,6 +121,8 @@ La copia es un archivo cifrado con contraseña. Los casos pasan por el selector 
 | AJU-ANT-004 | «Minipíldora» no pide datos: pasa del método al recordatorio | happy | P1 | ✅ |
 | AJU-ANT-005 | «Quitar método anticonceptivo» quita el método: Ajustes vuelve a «Añadir» y el registro no pregunta | happy | P1 | ✅ |
 | AJU-ANT-006 | Con «Ocultar contenido sexual», Inicio marca el anticonceptivo del día y el registro lo refleja | happy | P2 | ✅ |
+| AJU-ANT-007 | «Parche»: Calendario muestra los días de cambio y el de hoy como registrado | happy | P1 | ✅ |
+| AJU-ANT-008 | Una fecha que pasó sin registro queda atrasada en Calendario hasta que se registra | unhappy | P1 | ✅ |
 
 ## Bugs encontrados
 

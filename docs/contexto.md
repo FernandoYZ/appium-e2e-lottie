@@ -4,7 +4,7 @@ Qué es Lottie, qué se automatiza y bajo qué reglas. Léelo antes de escribir 
 
 ## La aplicación
 
-**Lottie** es una app Android nativa (Kotlin + Jetpack Compose) para registrar el ciclo menstrual: menstruaciones, registro diario (síntomas, ánimo, energía, agua, notas), calendario, historial y recordatorios. Funciona sin conexión y sin cuenta: todos los datos viven en el teléfono.
+**Lottie** es una app Android nativa (Kotlin + Jetpack Compose) para registrar el ciclo menstrual: menstruaciones, registro diario (síntomas, ánimo, energía, agua, notas), calendario, historial y recordatorios. Funciona sin conexión y sin cuenta: todos los datos viven en el teléfono. Solo se conecta una vez al mes para buscar versiones nuevas, y se puede desactivar.
 
 | Dato | Valor |
 |------|-------|

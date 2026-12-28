@@ -6,7 +6,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 
 if (existsSync(".env")) process.loadEnvFile(".env");
 
-const DEFAULT_RELEASE = "v0.3.0";
+const DEFAULT_RELEASE = "v0.4.0";
 const tag = process.argv[2] || process.env.LOTTIE_RELEASE || DEFAULT_RELEASE;
 const base = `https://github.com/FernandoYZ/lottie-app/releases/download/${tag}`;
 
