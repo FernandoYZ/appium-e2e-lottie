@@ -2,6 +2,7 @@
   "name": "appium-e2e-lottie",
   "version": "0.1.0",
   "private": true,
+  "license": "GPL-3.0-only",
   "description": "End-to-end tests with Appium and WebdriverIO for the Lottie Android app",
   "type": "module",
   "packageManager": "pnpm@12.15.0",

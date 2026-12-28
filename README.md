@@ -104,3 +104,9 @@ appium-e2e-lottie/
 | Emulador en CI | La suite corre en cada push sin depender de un teléfono físico |
 
 Más detalle en [`docs/contexto.md`](docs/contexto.md) y [`docs/selectores.md`](docs/selectores.md).
+
+## Licencia
+
+Copyright (C) 2026 Fernando Yovera
+
+El código de esta suite es software libre bajo la [GNU GPL, versión 3](LICENSE) (`GPL-3.0-only`), la misma licencia que Lottie: puedes usarlo, modificarlo y distribuirlo, pero si distribuyes una versión modificada debes ofrecer su código con la misma licencia. Se ofrece sin ninguna garantía.
